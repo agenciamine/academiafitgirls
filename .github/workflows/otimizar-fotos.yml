@@ -1,11 +1,12 @@
-# Reduz automaticamente as fotos enviadas pelo painel (/admin).
-# Só roda em commits do painel (mensagem começando com "Painel:") que mexem em assets/.
-name: Otimizar fotos do painel
+# Otimiza automaticamente o que é enviado pelo painel (/admin):
+# reduz fotos, comprime vídeos e cria capa/duração dos depoimentos.
+# Só roda em commits do painel (mensagem começando com "Painel:").
+name: Otimizar fotos e vídeos do painel
 
 on:
   push:
     branches: [main]
-    paths: ['assets/**']
+    paths: ['assets/**', 'data/depoimentos.json']
 
 permissions:
   contents: write
@@ -28,10 +29,12 @@ jobs:
         with:
           node-version: 20
 
-      - name: Instalar o redutor de imagens
-        run: npm install --no-save --prefix "$RUNNER_TEMP/s" sharp@0.33
+      - name: Instalar ferramentas de imagem e vídeo
+        run: |
+          npm install --no-save --prefix "$RUNNER_TEMP/s" sharp@0.33
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
 
-      - name: Reduzir fotos novas
+      - name: Otimizar fotos e vídeos
         env:
           NODE_PATH: ${{ runner.temp }}/s/node_modules
         run: node .github/scripts/otimizar-fotos.cjs "${{ github.event.before }}" "${{ github.sha }}"
@@ -40,10 +43,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet; then echo "Nenhuma foto precisou ser reduzida."; exit 0; fi
+          git add -A assets data
+          if git diff --cached --quiet; then echo "Nada precisou ser otimizado."; exit 0; fi
           git config user.name "Fit Girls (automático)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Fotos otimizadas automaticamente"
+          git commit -m "Fotos e vídeos otimizados automaticamente"
           git pull --rebase
           git push
           gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

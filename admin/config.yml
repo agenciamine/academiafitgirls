@@ -170,18 +170,19 @@ collections:
             widget: list
             summary: '{{fields.nome}}'
             fields:
-              - name: link
-                label: 'Vídeo · link do YouTube ou do Instagram'
-                widget: string
-                required: false
-                pattern: ['^https?://((www\.|m\.)?(youtube\.com/(watch\?v=|shorts/|embed/|live/)|youtu\.be/)[\w-]{6,}|(www\.)?instagram\.com/(p|reel|reels|tv)/[\w-]+)', 'Cole um link do YouTube ou do Instagram.']
-                hint: 'YouTube: pode ser "Não listado". Instagram: link do post ou do reels (a conta precisa ser pública).'
-              - { name: capa, label: 'Capa', widget: image, required: false, choose_url: false, media_folder: /assets/videos, public_folder: assets/videos, hint: 'No YouTube a capa é automática. Para Instagram, envie uma foto vertical.' }
+              - name: arquivo
+                label: 'Vídeo · arquivo (até 50 MB)'
+                widget: file
+                choose_url: false
+                media_folder: /assets/videos
+                public_folder: assets/videos
+                media_library: { config: { max_file_size: 50000000 } }
+                hint: 'Envie o arquivo do vídeo (o mesmo do Reels, de preferência na vertical). Depois de publicar, o site reduz o vídeo sozinho para carregar rápido: leva uns 3 minutos para aparecer.'
+              - { name: capa, label: 'Capa', widget: image, required: false, choose_url: false, media_folder: /assets/videos, public_folder: assets/videos, hint: 'Se deixar vazio, a capa é tirada do próprio vídeo automaticamente.' }
               - { name: frase, label: 'Frase em destaque', widget: string }
               - { name: nome, label: 'Nome', widget: string }
               - { name: legenda, label: 'Legenda', widget: string, required: false }
-              - { name: duracao, label: 'Duração', widget: string, required: false, hint: 'Ex.: 1:52' }
-              - { name: arquivo, widget: hidden }
+              - { name: duracao, label: 'Duração', widget: string, required: false, hint: 'Se deixar vazio, é preenchida automaticamente. Ex.: 1:52' }
 
       # ---------------------------------------------------------------- FAQ
       - name: faq

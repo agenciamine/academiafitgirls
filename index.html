@@ -1517,8 +1517,9 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
     },
     depoimentos(d){
       const row=document.getElementById('tRow'); if(!row||!Array.isArray(d.depoimentos)||!d.depoimentos.length)return;
-      row.innerHTML=d.depoimentos.map(t=>{const at=playerAttrs(t.link,t.arquivo,t.capa);const yt=ytId(t.link);
-        const capa=asset(t.capa)||(yt?'https://i.ytimg.com/vi/'+yt+'/hqdefault.jpg':'');
+      // depoimentos: só vídeo enviado pelo painel (arquivo); links externos não valem aqui
+      row.innerHTML=d.depoimentos.filter(t=>t&&t.arquivo).map(t=>{const at=playerAttrs('',t.arquivo,t.capa);
+        const capa=asset(t.capa);
         return '<article class="t'+(at?' has-video':'')+'"'+at+(at?' role="button" tabindex="0" aria-label="Assistir: '+esc(t.nome)+'"':'')+'><div class="bg" style="background-image:url('+esc(capa)+');background-position:center 25%"></div>'
         +(t.duracao?'<span class="t-dur">'+esc(t.duracao)+'</span>':'')+PLAY
         +'<div class="cap"><q>"'+esc(t.frase)+'"</q><b>'+esc(t.nome)+'</b>'+(t.legenda?'<span>'+esc(t.legenda)+'</span>':'')+'</div></article>'}).join('');
