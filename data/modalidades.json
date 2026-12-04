@@ -1,0 +1,11 @@
+{
+  "modalidades": [
+    { "nome": "Musculação orientada", "selo": "Personalizado", "texto": "Treinos personalizados com professoras capacitadas.", "categoria": "forca", "nivel": "Todos os níveis", "foto": "assets/equipe/musculacao.jpg", "foco": "", "posicao": "40% 72%" },
+    { "nome": "Pilates Solo", "selo": "Turmas lotadas", "texto": "Força, postura e consciência corporal.", "categoria": "corpo", "nivel": "Todos os níveis", "foto": "assets/equipe/pilates.jpg", "foco": "", "posicao": "center 30%" },
+    { "nome": "Kangoo Jumps", "selo": "Alta energia", "texto": "Muita energia, pouco impacto nas articulações.", "categoria": "cardio", "nivel": "Todos os níveis", "foto": "assets/equipe/kangoo.jpg", "foco": "", "posicao": "center 35%" },
+    { "nome": "Jump", "selo": "Queima calórica", "texto": "Aula ritmada no mini trampolim, divertida e intensa.", "categoria": "cardio", "nivel": "Todos os níveis", "foto": "assets/equipe/jump.jpg", "foco": "", "posicao": "center 30%" },
+    { "nome": "Dança", "selo": "Muita diversão", "texto": "Coreografias animadas para suar, se soltar e se divertir.", "categoria": "cardio", "nivel": "Todos os níveis", "foto": "assets/equipe/danca.jpg", "foco": "", "posicao": "center 30%" },
+    { "nome": "Muay Thai e defesa pessoal feminina", "selo": "Força e foco", "texto": "Técnica de luta, condicionamento e defesa pessoal pensada para mulheres.", "categoria": "forca", "nivel": "Todos os níveis", "foto": "assets/equipe/boxe.jpg", "foco": "", "posicao": "center 30%" },
+    { "nome": "Treino de Corrida", "selo": "2x por semana", "texto": "Preparação física e corrida de rua em grupo.", "categoria": "cardio", "nivel": "Iniciante", "foto": "assets/equipe/corrida.jpg", "foco": "", "posicao": "center 25%" }
+  ]
+}

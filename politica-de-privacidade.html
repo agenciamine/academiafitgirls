@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de Privacidade · Fit Girls</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Política de Privacidade · Fit Girls">
+<meta property="og:description" content="Academia 100% feminina e modelo de franquia Fit Girls.">
+<meta property="og:image" content="https://academiafitgirls.com.br/assets/videos/institucional-poster.jpg">
+<meta property="og:url" content="https://academiafitgirls.com.br/politica-de-privacidade.html">
+<meta name="description" content="Como a Fit Girls trata os dados pessoais coletados neste site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&family=Manrope:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<!-- RASCUNHO para revisão do jurídico da Fit Girls. Pontos a confirmar: razão social e CNPJ da controladora,
+     e-mail do encarregado (DPO) e prazo de guarda dos dados de candidatas. -->
+<style>
+:root{--cream:#FFF8FB;--blush:#FCE0ED;--pink:#FF9FC3;--rose:#903CBF;--ink:#1F1427;--ink-2:#4D4155;--graphite:#23122F;
+  --display:'Inter Tight',system-ui,sans-serif;--script:'Pinyon Script',cursive;--body:'Manrope',system-ui,sans-serif;--gut:clamp(16px,4vw,56px)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:0 var(--gut)}
+.script{font-family:var(--script);font-weight:400;color:var(--rose)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);display:inline-flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:28px;height:1.5px;background:currentColor}
+.sphere{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0%,#FCE0ED 18%,#FF9FC3 48%,#C77BC9 78%,#903CBF 100%);box-shadow:inset -18px -24px 50px rgba(110,40,150,.25),0 40px 80px -20px rgba(144,60,191,.45);pointer-events:none}
+
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:10;width:min(calc(100% - 24px),1240px);display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 22px;border-radius:100px;background:rgba(251,246,244,.62);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 40px -10px rgba(90,40,120,.18)}
+.nav .logo img{height:40px;width:auto;display:block}
+.back{display:inline-flex;align-items:center;gap:12px;padding:6px 6px 6px 20px;border-radius:100px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 14px 30px rgba(31,20,39,.25);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.back .arr{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center}
+.back:hover{transform:translateY(-2px)}
+
+.head{position:relative;overflow:hidden;padding:clamp(140px,18vw,200px) 0 clamp(50px,7vw,80px);background:linear-gradient(180deg,var(--cream) 0%,var(--blush) 100%)}
+.head .sphere{width:clamp(180px,24vw,340px);height:clamp(180px,24vw,340px);right:-6vw;top:60px;opacity:.85}
+.head h1{font-family:var(--display);font-weight:300;font-size:clamp(40px,6.4vw,84px);line-height:1;letter-spacing:-.025em;margin-top:22px;position:relative}
+.head h1 .script{font-size:1.15em;line-height:.6}
+.head p{margin-top:24px;font-size:clamp(15px,1.3vw,18px);line-height:1.65;color:var(--ink-2);max-width:620px;position:relative}
+.head .upd{display:inline-block;margin-top:22px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:100px;background:rgba(255,255,255,.75);color:var(--ink-2)}
+
+.doc{padding:clamp(40px,6vw,70px) 0 clamp(70px,9vw,110px)}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.75),rgba(255,255,255,.45));border:1px solid rgba(255,255,255,.85);box-shadow:0 30px 60px -20px rgba(110,50,140,.16),inset 0 1px 0 rgba(255,255,255,.9);border-radius:28px;padding:clamp(26px,4.5vw,56px)}
+.card section+section{margin-top:clamp(30px,4vw,42px);padding-top:clamp(30px,4vw,42px);border-top:1px solid rgba(31,20,39,.08)}
+.card h2{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.2vw,26px);letter-spacing:-.01em;display:flex;gap:14px;align-items:baseline}
+.card h2 .n{font-family:var(--body);font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--rose)}
+.card p,.card li{font-size:15.5px;line-height:1.75;color:var(--ink-2)}
+.card p{margin-top:14px}
+.card ul{margin-top:14px;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.card li::marker{color:var(--rose)}
+.card b{color:var(--ink);font-weight:700}
+.card a{color:var(--rose);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(144,60,191,.35)}
+.contact{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+.contact a{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:100px;background:var(--ink);color:#fff;border:0;font-size:14px}
+
+footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:40px 0 34px;font-size:12px}
+footer .wrap{max-width:1320px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer img.fl{height:46px;width:auto}
+.by-mine{display:inline-flex;align-items:center;gap:7px;opacity:.85;text-decoration:none;transition:opacity .3s,color .3s}
+.by-mine img{height:12px;width:auto;opacity:.8}
+.by-mine:hover{opacity:1;color:#fff}
+@media (max-width:520px){.back .lbl{display:none}.back{padding:6px}.nav .logo img{height:34px}.head .sphere{width:150px;height:150px;top:auto;bottom:-95px;right:-55px}}
+.head .upd{position:relative;z-index:1}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a href="./" class="logo" aria-label="Fit Girls · voltar ao site"><img src="assets/logo/logo.svg" alt="Fit Girls"></a>
+  <a href="./#candidatura" class="back"><span class="lbl">Voltar ao site</span><span class="arr"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3m0 0l4-4M3 8l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></a>
+</header>
+
+<main>
+<div class="head">
+  <span class="sphere"></span>
+  <div class="wrap">
+    <span class="kicker">Transparência</span>
+    <h1>Política de <span class="script">Privacidade.</span></h1>
+    <p>Na Fit Girls, cuidado também é saber o que acontece com os seus dados. Aqui explicamos, de forma simples, o que coletamos neste site, para que usamos e como você pode exercer os seus direitos, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
+    <span class="upd">Atualizada em 4 de dezembro de 2026</span>
+  </div>
+</div>
+
+<div class="doc">
+  <div class="wrap">
+    <article class="card">
+
+      <section>
+        <h2><span class="n">01</span>Quem somos</h2>
+        <p>Este site é da <b>Fit Girls</b>, academia 100% feminina e rede de franquias. Para esta política, a Fit Girls é a <b>controladora</b> dos dados pessoais, ou seja, quem decide como eles são tratados.</p>
+      </section>
+
+      <section>
+        <h2><span class="n">02</span>Quais dados coletamos</h2>
+        <p>Quando você preenche o <b>formulário de candidatura à franquia</b>, pedimos:</p>
+        <ul>
+          <li>nome completo, WhatsApp, e-mail e cidade de interesse;</li>
+          <li>respostas sobre o seu perfil: se já é empresária, sua relação com o universo fitness e se pretende estar à frente da operação;</li>
+          <li>faixa de capital disponível para investir e prazo em que pretende investir.</li>
+        </ul>
+        <p>Quando você fala com a gente pelo <b>WhatsApp</b> (da academia ou da expansão), recebemos as informações que você escolher enviar na conversa, além do seu nome e número de perfil.</p>
+        <p>Este site <b>não usa cookies de rastreamento nem ferramentas de publicidade</b>. Para funcionar, ele carrega recursos de terceiros (hospedagem do GitHub, fontes do Google Fonts e bibliotecas de animação servidas por cdnjs e unpkg). Esses serviços podem registrar dados técnicos da sua conexão, como endereço IP e tipo de navegador, conforme as políticas de cada um.</p>
+        <p>Alguns vídeos do site são exibidos a partir do <b>YouTube</b> (no modo de privacidade aprimorada) ou do <b>Instagram</b>. Ao carregar ou assistir a esses vídeos, essas plataformas podem coletar dados de navegação e usar cookies próprios, conforme as políticas do Google e da Meta.</p>
+      </section>
+
+      <section>
+        <h2><span class="n">03</span>Como o formulário funciona</h2>
+        <p>As respostas do formulário <b>não ficam guardadas neste site</b>. Ao clicar em "Enviar candidatura", montamos uma mensagem com as suas respostas e abrimos o WhatsApp da nossa equipe de expansão. <b>Os dados só chegam até nós se você tocar em enviar</b> na conversa.</p>
+        <p>O WhatsApp é um serviço da Meta, que tem a própria política de privacidade.</p>
+      </section>
+
+      <section>
+        <h2><span class="n">04</span>Para que usamos os seus dados</h2>
+        <ul>
+          <li>avaliar o seu perfil como possível franqueada;</li>
+          <li>entrar em contato para apresentar o modelo de franquia e os próximos passos, como a Circular de Oferta de Franquia;</li>
+          <li>responder dúvidas e pedidos que você nos enviar.</li>
+        </ul>
+        <p><b>Não vendemos nem alugamos os seus dados</b>, e não os usamos para outras finalidades sem avisar você.</p>
+      </section>
+
+      <section>
+        <h2><span class="n">05</span>Base legal</h2>
+        <p>Tratamos os seus dados com base no <b>seu consentimento</b>, dado ao marcar a caixa de concordância no formulário (art. 7º, I, da LGPD), e para a realização de <b>procedimentos preliminares a um possível contrato de franquia</b>, a seu pedido (art. 7º, V).</p>
+      </section>
+
+      <section>
+        <h2><span class="n">06</span>Com quem compartilhamos</h2>
+        <ul>
+          <li>com a <b>equipe de expansão da Fit Girls</b>, responsável pelo processo de seleção;</li>
+          <li>com fornecedores que viabilizam o contato e o site, como o WhatsApp e a hospedagem, apenas no necessário para o serviço funcionar;</li>
+          <li>com autoridades públicas, quando a lei exigir.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="n">07</span>Por quanto tempo guardamos</h2>
+        <p>Mantemos os seus dados pelo tempo necessário ao processo de seleção de franqueadas. Se o processo não seguir adiante, guardamos apenas pelo período exigido por lei ou até que você peça a exclusão, o que acontecer primeiro.</p>
+      </section>
+
+      <section>
+        <h2><span class="n">08</span>Seus direitos</h2>
+        <p>A qualquer momento, você pode pedir:</p>
+        <ul>
+          <li>a confirmação de que tratamos os seus dados e o acesso a eles;</li>
+          <li>a correção de dados incompletos, inexatos ou desatualizados;</li>
+          <li>a anonimização, o bloqueio ou a eliminação de dados desnecessários ou tratados em desacordo com a lei;</li>
+          <li>a portabilidade dos dados a outro fornecedor;</li>
+          <li>informações sobre com quem compartilhamos os seus dados;</li>
+          <li>a revogação do consentimento e a eliminação dos dados tratados com base nele.</li>
+        </ul>
+        <p>Você também pode apresentar uma reclamação à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+      </section>
+
+      <section>
+        <h2><span class="n">09</span>Segurança</h2>
+        <p>Adotamos medidas técnicas e administrativas para proteger os seus dados contra acessos não autorizados, perda ou uso indevido, e o acesso a eles fica restrito a quem precisa deles para o processo de seleção.</p>
+      </section>
+
+      <section>
+        <h2><span class="n">10</span>Fale com a gente</h2>
+        <p>Para exercer qualquer um dos seus direitos ou tirar dúvidas sobre esta política, fale com a nossa equipe de expansão:</p>
+        <div class="contact"><a href="https://wa.me/554491295263?text=Ol%C3%A1%2C%20tenho%20uma%20d%C3%BAvida%20sobre%20os%20meus%20dados%20pessoais." target="_blank" rel="noopener">WhatsApp da expansão · (44) 9129-5263</a></div>
+      </section>
+
+      <section>
+        <h2><span class="n">11</span>Mudanças nesta política</h2>
+        <p>Podemos atualizar esta política para refletir mudanças no site ou na lei. A data da versão mais recente fica sempre no topo desta página.</p>
+      </section>
+
+    </article>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="./" aria-label="Fit Girls"><img class="fl" src="assets/logo/logo-claro.svg" alt="Fit Girls"></a>
+    <span>© 2026 Fit Girls</span>
+    <a class="by-mine" href="https://minedigital.com.br/" target="_blank" rel="noopener">Desenvolvido por Agência Mine<img src="assets/logo/mine-m.png" alt="" width="18" height="12"></a>
+  </div>
+</footer>
+
+</body>
+</html>

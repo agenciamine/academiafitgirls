@@ -287,7 +287,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* ---------- planos ---------- */
-.plans{display:grid;grid-template-columns:1fr 1fr 1.12fr;gap:18px;align-items:stretch}
+.plans{display:grid;grid-template-columns:var(--pcols,1fr 1fr 1.12fr);gap:18px;align-items:stretch}
 .plan{padding:34px 30px;display:flex;flex-direction:column;gap:20px;position:relative;overflow:hidden}
 .plan .name{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
 .plan .price{font-family:var(--display);font-weight:200;font-size:clamp(46px,4.6vw,64px);letter-spacing:-.04em;line-height:1}
@@ -311,6 +311,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .testi{overflow:hidden}
 .t-row{display:flex;gap:16px;padding:0 var(--gut);scroll-padding:0 var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
 .t-row::-webkit-scrollbar{display:none}
+@media (min-width:821px){.t-row{justify-content:center;cursor:default}.t{flex-basis:clamp(260px,24vw,330px)}}
 .t{flex:0 0 clamp(230px,22vw,290px);aspect-ratio:9/15;border-radius:26px;position:relative;overflow:hidden;scroll-snap-align:start;background:var(--blush)}
 .t .bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.9)}
 .t::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(30,10,45,.75) 100%)}
@@ -469,6 +470,15 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .thanks .script{font-size:64px;display:block;line-height:1}
 .thanks h3{font-family:var(--display);font-weight:400;font-size:30px;margin:10px 0 12px}
 .thanks p{font-size:14.5px;color:var(--ink-2);line-height:1.6}
+.thanks .t-wa{margin-top:22px}
+.f-err{font-size:12.5px;font-weight:600;color:#B3264F;margin:2px 0 0 12px;min-height:0}
+.f-err:empty{display:none}
+.field.bad{border-color:#E0628A;box-shadow:0 0 0 3px rgba(224,98,138,.18)}
+.consent.bad{color:#B3264F}
+.form-col{display:flex;flex-direction:column;align-items:center;gap:14px}
+.form-col .form-card{width:100%}
+.priv-link{font-size:11px;color:rgba(31,20,39,.55);letter-spacing:.02em;border-bottom:1px solid rgba(31,20,39,.2);padding-bottom:1px;transition:color .3s,border-color .3s}
+.priv-link:hover{color:var(--ink);border-color:currentColor}
 .apply .sphere.big{width:clamp(260px,32vw,520px);height:clamp(260px,32vw,520px);left:-10vw;bottom:-14vw;opacity:.9}
 .apply .sphere.small{width:120px;height:120px;right:8vw;top:10vh}
 
@@ -578,6 +588,14 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
 .vm-box{position:relative;height:min(88vh,860px);aspect-ratio:9/16;max-width:100%;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 60px 120px -30px rgba(0,0,0,.7);transform:translateY(30px) scale(.94);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .vmodal.on .vm-box{transform:none}
 .vm-box video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.vm-box iframe{width:100%;height:100%;border:0;display:block;background:#000}
+.vm-box video[hidden],.vm-box iframe[hidden]{display:none!important}
+.vm-box.ig iframe{background:#fff}
+/* vídeo do YouTube como fundo (capa e carrossel): cobre a área sem barras */
+.yt-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;opacity:0;transition:opacity 1s ease .4s}
+.yt-bg.ok{opacity:1}
+.yt-bg iframe{position:absolute;left:50%;top:50%;width:100%;height:100%;min-width:177.78vh;min-height:56.25vw;transform:translate(-50%,-50%) scale(1.18);border:0}
+.hs.vid .yt-poster{position:absolute;inset:0;background-size:cover;background-position:center}
 .vm-close{position:absolute;top:14px;right:14px;z-index:2;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35);transition:background .3s}
 .vm-close:hover{background:var(--magenta)}
 @media (max-width:520px){.vmodal{padding:0}.vm-box{height:100svh;width:100%;border-radius:0;aspect-ratio:auto}}
@@ -811,7 +829,7 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
       <p class="hero-sub ani">Treino, acolhimento e uma comunidade que te impulsiona a continuar. Há 6 anos transformando corpo, autoestima e a vida de mulheres.</p>
       <div class="hero-ctas ani">
         <a href="https://wa.me/554491383555?text=Ol%C3%A1!%20Quero%20conhecer%20a%20Fit%20Girls." target="_blank" rel="noopener" class="btn btn-pink">Quero conhecer a Fit<span class="arr"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4m0 0H6m6 0v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        <button type="button" class="btn btn-glass" data-video="assets/videos/institucional.mp4" data-poster="assets/videos/institucional-poster.jpg" data-wide>Assistir ao vídeo<span class="arr"><svg width="14" height="14" viewBox="0 0 20 20"><path d="M7 5l8 5-8 5z" fill="currentColor"/></svg></span></button>
+        <button type="button" class="btn btn-glass" data-watch data-video="assets/videos/institucional.mp4" data-poster="assets/videos/institucional-poster.jpg" data-wide>Assistir ao vídeo<span class="arr"><svg width="14" height="14" viewBox="0 0 20 20"><path d="M7 5l8 5-8 5z" fill="currentColor"/></svg></span></button>
       </div>
     </div>
   </div>
@@ -1066,12 +1084,6 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
     <article class="t has-video" data-video="assets/videos/professoras.mp4" data-poster="assets/videos/professoras-thumb.jpg" role="button" tabindex="0" aria-label="Assistir: professoras da Fit Girls falam sobre a profissão"><div class="bg" style="background-image:url(assets/videos/professoras-thumb.jpg);background-position:center 20%"></div><span class="t-dur">3:37</span><span class="play"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M7 5l8 5-8 5z" fill="currentColor"/></svg></span><div class="cap"><q>"A gente é mulher, então a gente sabe o que a mulher sente."</q><b>Professoras Fit Girls</b><span>A educação física como profissão</span></div></article>
     <article class="t has-video" data-video="assets/videos/evento-pilates.mp4" data-poster="assets/videos/evento-pilates-thumb.jpg" role="button" tabindex="0" aria-label="Assistir: evento de pilates ao ar livre da Fit Girls"><div class="bg" style="background-image:url(assets/videos/evento-pilates-thumb.jpg);background-position:center 30%"></div><span class="t-dur">1:52</span><span class="play"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M7 5l8 5-8 5z" fill="currentColor"/></svg></span><div class="cap"><q>"Cheguei super travada e estou saindo daqui super alongada."</q><b>Pilates ao ar livre</b><span>Evento Fit Girls</span></div></article>
     <article class="t has-video" data-video="assets/videos/aula-danca.mp4" data-poster="assets/videos/aula-danca-thumb.jpg" role="button" tabindex="0" aria-label="Assistir: aula de dança na Fit Girls"><div class="bg" style="background-image:url(assets/videos/aula-danca-thumb.jpg);background-position:center 30%"></div><span class="t-dur">1:09</span><span class="play"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M7 5l8 5-8 5z" fill="currentColor"/></svg></span><div class="cap"><q>"Dançar é se soltar, se divertir e se sentir livre no próprio corpo."</q><b>Aula de Dança</b><span>Por dentro da Fit Girls</span></div></article>
-    <article class="t"><div class="bg" style="background-image:url(assets/stock/grupo.jpg)"></div><span class="play"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M7 5l8 5-8 5z" fill="currentColor"/></svg></span><div class="cap"><q>"Aqui eu aprendi a gostar de mim de novo."</q><b>Fran</b><span>Aluna das modalidades</span></div></article>
-    <article class="t"><div class="bg" style="background-image:url(assets/stock/dep3.jpg)"></div><span class="play"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M7 5l8 5-8 5z" fill="currentColor"/></svg></span><div class="cap"><q>"Seis anos e não troco a Fit por nada."</q><b>Aluna desde 2020</b><span>Depoimento a gravar</span></div></article>
-    <article class="t"><div class="bg" style="background-image:url(assets/stock/dep2.jpg)"></div><span class="play"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M7 5l8 5-8 5z" fill="currentColor"/></svg></span><div class="cap"><q>"Comecei sem saber nada. Hoje eu corro 5 km."</q><b>Aluna da corrida</b><span>Depoimento a gravar</span></div></article>
-    <article class="t"><div class="bg" style="background-image:url(assets/stock/comunidade.jpg)"></div><span class="play"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M7 5l8 5-8 5z" fill="currentColor"/></svg></span><div class="cap"><q>"A gente cuida de cada aluna pelo nome."</q><b>Professora Fit Girls</b><span>Depoimento a gravar</span></div></article>
-    <article class="t"><div class="bg" style="background-image:url(assets/stock/dep4.jpg)"></div><span class="play"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M7 5l8 5-8 5z" fill="currentColor"/></svg></span><div class="cap"><q>"É o meu lugar seguro na cidade."</q><b>Aluna Fit Girls</b><span>Depoimento a gravar</span></div></article>
-    <article class="t"><div class="bg" style="background-image:url(assets/stock/dep1.jpg)"></div><span class="play"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M7 5l8 5-8 5z" fill="currentColor"/></svg></span><div class="cap"><q>"Treinar virou parte de quem eu sou."</q><b>Aluna Fit Girls</b><span>Depoimento a gravar</span></div></article>
   </div>
   <div class="wrap ato1-end">
     <h2 class="h2 rv">Seu próximo passo<br><span class="script">começa agora.</span></h2>
@@ -1299,15 +1311,17 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
       <h2 class="h2" style="margin-top:22px">A próxima Fit Girls<br><span class="script">pode ser sua.</span></h2>
       <p class="lead" style="margin-top:22px">Preencha o formulário. Nossa equipe analisa o seu perfil e entra em contato para apresentar o modelo completo.</p>
     </div>
+    <div class="form-col">
     <form class="form-card glass" id="form" novalidate>
       <div class="f-top"><h3>Candidatura</h3><span class="f-steps" id="fSteps">Etapa 1 de 3</span></div>
       <div class="f-bar"><i id="fBar"></i></div>
 
       <div class="step on" data-s="1">
-        <label class="field"><span class="ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><input placeholder="Nome completo" required></label>
-        <label class="field"><span class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><input placeholder="WhatsApp" inputmode="tel" required></label>
-        <label class="field"><span class="ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M16 12v1.5a2.5 2.5 0 005 0V12a9 9 0 10-3.5 7.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><input placeholder="E-mail" type="email" required></label>
-        <label class="field"><span class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-6-5.3-6-11a6 6 0 0112 0c0 5.7-6 11-6 11z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.6"/></svg></span><input placeholder="Cidade e estado de interesse" required></label>
+        <label class="field"><span class="ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><input name="nome" placeholder="Nome completo" autocomplete="name" required></label>
+        <label class="field"><span class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><input name="whats" placeholder="WhatsApp com DDD" inputmode="tel" autocomplete="tel" required></label>
+        <label class="field"><span class="ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M16 12v1.5a2.5 2.5 0 005 0V12a9 9 0 10-3.5 7.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><input name="email" placeholder="E-mail" type="email" autocomplete="email" required></label>
+        <label class="field"><span class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-6-5.3-6-11a6 6 0 0112 0c0 5.7-6 11-6 11z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.6"/></svg></span><input name="cidade" placeholder="Cidade e estado de interesse" required></label>
+        <p class="f-err" id="fErr1" role="alert"></p>
       </div>
 
       <div class="step" data-s="2">
@@ -1324,7 +1338,8 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
         <div class="opts"><label><input type="radio" name="cap"><span>Até R$ 200 mil</span></label><label><input type="radio" name="cap"><span>R$ 200 a 330 mil</span></label><label><input type="radio" name="cap"><span>R$ 330 a 500 mil</span></label><label><input type="radio" name="cap"><span>Acima de R$ 500 mil</span></label></div>
         <span class="f-label">Quando pretende investir?</span>
         <div class="opts"><label><input type="radio" name="when"><span>Até 3 meses</span></label><label><input type="radio" name="when"><span>3 a 6 meses</span></label><label><input type="radio" name="when"><span>6 a 12 meses</span></label><label><input type="radio" name="when"><span>Pesquisando</span></label></div>
-        <label class="consent"><input type="checkbox"> Concordo em receber contato da Fit Girls sobre a franquia e com a Política de Privacidade.</label>
+        <label class="consent"><input type="checkbox" id="fConsent"> Concordo em receber contato da Fit Girls sobre a franquia e com a Política de Privacidade.</label>
+        <p class="f-err" id="fErr3" role="alert"></p>
       </div>
 
       <div class="f-nav" id="fNav">
@@ -1334,10 +1349,13 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
 
       <div class="thanks" id="thanks">
         <span class="script">Obrigada!</span>
-        <h3>Recebemos a sua candidatura.</h3>
-        <p>Em breve nossa equipe entra em contato pelo WhatsApp. Enquanto isso, siga a <b>@fitgirlsacademia</b> e conheça a nossa rotina.</p>
+        <h3>Falta só um toque.</h3>
+        <p>Abrimos o WhatsApp da nossa expansão com a sua candidatura já escrita. <b>É só tocar em enviar</b> para ela chegar até a nossa equipe.</p>
+        <a class="btn btn-dark t-wa" id="fWa" href="#" target="_blank" rel="noopener">Abrir o WhatsApp de novo<span class="arr"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4m0 0H6m6 0v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></a>
       </div>
     </form>
+    <a class="priv-link" href="politica-de-privacidade.html">Política de Privacidade</a>
+    </div>
   </div>
 </section>
 
@@ -1376,7 +1394,7 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
   <div class="wrap">
     <div class="f-grid">
       <div><a href="#top" class="logo logo-foot" aria-label="Fit Girls"><img src="assets/logo/logo-claro.svg" alt="Fit Girls"></a><p class="f-sign">Força feminina que transforma.</p></div>
-      <div><h5>Academia Fit Girls</h5><ul><li>Endereço da unidade</li><li><a href="https://wa.me/554491383555?text=Ol%C3%A1!%20Quero%20conhecer%20a%20Fit%20Girls." target="_blank" rel="noopener">WhatsApp da academia</a></li><li>@fitgirlsacademia</li><li>Horários de funcionamento</li></ul></div>
+      <div><h5>Academia Fit Girls</h5><ul><li id="ftEnd">Endereço da unidade</li><li><a href="https://wa.me/554491383555?text=Ol%C3%A1!%20Quero%20conhecer%20a%20Fit%20Girls." target="_blank" rel="noopener">WhatsApp da academia</a></li><li id="ftIg">@fitgirlsacademia</li><li id="ftHor">Horários de funcionamento</li></ul></div>
       <div><h5>Franquia Fit Girls</h5><ul><li><a href="#franquia">Seja franqueada</a></li><li><a href="#candidatura">Formulário de candidatura</a></li><li><a href="https://wa.me/554491295263?text=Ol%C3%A1%2C%20quero%20me%20tornar%20franqueado%20Fit%20Girls." target="_blank" rel="noopener">WhatsApp da expansão</a></li></ul></div>
     </div>
     <div class="f-bottom"><span>© 2026 Fit Girls · Política de Privacidade</span><a class="by-mine" href="https://minedigital.com.br/" target="_blank" rel="noopener">Desenvolvido por Agência Mine<img src="assets/logo/mine-m.png" alt="" width="18" height="12"></a></div>
@@ -1392,6 +1410,7 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
   <div class="vm-box" role="dialog" aria-modal="true" aria-label="Vídeo de depoimento">
     <button type="button" class="vm-close" data-close aria-label="Fechar vídeo"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <video id="vmVideo" controls playsinline preload="none"></video>
+    <iframe id="vmFrame" title="Vídeo" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen hidden></iframe>
   </div>
 </div>
 
@@ -1418,7 +1437,106 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
+/* ================= CONTEÚDO EDITÁVEL PELO PAINEL (data/*.json) =================
+   Carrega os arquivos do painel, monta as seções e só então liga as animações (__fitBoot).
+   Se algum arquivo falhar, a seção fica com o conteúdo fixo que já está no HTML. */
 (function(){
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+  const asset=u=>/^(https?:\/\/|assets\/)/i.test(String(u||''))?String(u):'';
+  const digits=n=>{let d=String(n||'').replace(/\D/g,'');if(d&&d.length<=11)d='55'+d;return d};
+  const wa=(num,msg)=>'https://wa.me/'+digits(num)+(msg?'?text='+encodeURIComponent(msg):'');
+  const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{6,})/);return m?m[1]:null};
+  const igUrl=u=>{const m=String(u||'').match(/instagram\.com\/(p|reels?|tv)\/([\w-]+)/);return m?'https://www.instagram.com/'+(m[1]==='p'||m[1]==='tv'?m[1]:'reel')+'/'+m[2]+'/embed/':null};
+  const FOCO={topo:'center top',centro:'center center',base:'center bottom'};
+  const ARR='<span class="arr"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L9 4m4 4l-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>';
+  const PLAY='<span class="play"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M7 5l8 5-8 5z" fill="currentColor"/></svg></span>';
+  const BM='<span class="bm"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 2h8v12l-4-3-4 3V2z" stroke="currentColor" stroke-width="1.4"/></svg></span>';
+  /* vídeo do YouTube tocando de fundo, sem som e em repetição */
+  function ytBg(id){return '<div class="yt-bg"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3" title="" tabindex="-1" aria-hidden="true" allow="autoplay; encrypted-media" onload="var p=this.parentNode;setTimeout(function(){p.classList.add(\'ok\')},900)"></iframe></div>'}
+  /* atributos para o player abrir YouTube, Instagram ou um vídeo do próprio site */
+  function playerAttrs(link,arquivo,capa){
+    const yt=ytId(link), ig=!yt&&igUrl(link);
+    if(yt)return ' data-yt="'+yt+'"'+(/shorts\//.test(link)?'':' data-wide');
+    if(ig)return ' data-ig="'+esc(ig)+'"';
+    if(asset(arquivo))return ' data-video="'+esc(arquivo)+'" data-poster="'+esc(asset(capa))+'"';
+    return '';
+  }
+  window.__fitMedia={ytId,igUrl,ytBg,esc};
+
+  const R={
+    contato(d){
+      const acad=digits(d.whatsapp_academia), exp=digits(d.whatsapp_expansao);
+      window.__fit=Object.assign(window.__fit||{},{waAcad:acad,waExp:exp,msgAcad:d.mensagem_academia,msgExp:d.mensagem_expansao});
+      document.querySelectorAll('a[href*="wa.me/554491383555"],a[href*="wa.me/554491295263"]').forEach(a=>{
+        const u=new URL(a.href), isExp=u.pathname.includes('554491295263'); let msg=u.searchParams.get('text')||'';
+        if(isExp&&/tornar franquead/i.test(msg)&&d.mensagem_expansao)msg=d.mensagem_expansao;
+        if(!isExp&&/^Olá! Quero conhecer a Fit Girls\.?$/.test(msg)&&d.mensagem_academia)msg=d.mensagem_academia;
+        if(isExp?exp:acad)a.href=wa(isExp?exp:acad,msg);
+      });
+      const ig=document.getElementById('ftIg');
+      if(ig&&d.instagram){const h=(String(d.instagram).match(/instagram\.com\/([\w.]+)/)||[])[1];ig.innerHTML='<a href="'+esc(d.instagram)+'" target="_blank" rel="noopener">'+esc(h?'@'+h:'Instagram')+'</a>'}
+      const end=document.getElementById('ftEnd'), hor=document.getElementById('ftHor');
+      if(end){if(d.endereco)end.innerHTML=rich(d.endereco);else end.remove()}
+      if(hor){if(d.horarios)hor.innerHTML=rich(d.horarios);else hor.remove()}
+      if(/^https?:/.test(d.app||''))document.querySelectorAll('[data-app-link]').forEach(a=>a.href=d.app);
+    },
+    capa(d){
+      const k=document.querySelector('.hero-kicker'), s=document.querySelector('.hero-sub');
+      if(k&&d.selo)k.textContent=d.selo; if(s&&d.texto)s.innerHTML=rich(d.texto);
+      const yt=ytId(d.video_fundo);
+      if(yt){const slide=document.querySelector('#heroMedia .hs.vid');if(slide){const thumb='https://i.ytimg.com/vi/'+yt+'/hqdefault.jpg';slide.innerHTML='<div class="yt-poster" style="background-image:url('+thumb+')"></div>'+ytBg(yt);const tb=document.querySelector('#railTrack .tab[data-i="0"] .tb-img');if(tb)tb.style.backgroundImage='url('+thumb+')'}}
+      const btn=document.querySelector('.hero-ctas [data-watch]');
+      if(btn&&d.video_completo){const at=playerAttrs(d.video_completo);if(at){['data-video','data-poster','data-wide'].forEach(a=>btn.removeAttribute(a));const t=document.createElement('div');t.innerHTML='<i'+at+'></i>';[...t.firstChild.attributes].forEach(a=>btn.setAttribute(a.name,a.value))}}
+    },
+    planos(d){
+      const box=document.querySelector('#planos .plans');
+      if(box&&Array.isArray(d.planos)&&d.planos.length){
+        const acad=(window.__fit&&window.__fit.waAcad)||'554491383555';
+        box.innerHTML=d.planos.map(p=>{const [int,dec]=String(p.preco||'').split(',');const best=!!p.destaque;
+          return '<article class="plan glass'+(best?' best':'')+' rv">'+(best?'<span class="sphere"></span>':'')+(best&&p.selo?'<span class="badge">'+esc(p.selo)+'</span>':'')
+          +'<span class="name">'+esc(p.nome)+'</span><div class="price"><sup>R$</sup>'+esc(int)+'<small>'+(dec?','+esc(dec):'')+esc(p.periodo||'')+'</small></div>'
+          +'<p class="desc">'+rich(p.descricao)+'</p><ul>'+(p.beneficios||[]).map(b=>'<li>'+esc(b)+'</li>').join('')+'</ul>'
+          +'<a href="'+esc(wa(acad,p.mensagem))+'" target="_blank" rel="noopener" class="btn '+(best?'btn-light':'btn-ghost')+'" style="align-self:flex-start">'+esc(p.botao||'Quero este plano')+ARR+'</a></article>'}).join('');
+        const n=d.planos.length, bi=d.planos.findIndex(p=>p.destaque);
+        box.style.setProperty('--pcols',d.planos.map((p,i)=>i===bi?'1.12fr':'1fr').join(' '));
+        if(n>3)box.style.setProperty('--pcols','repeat('+Math.min(n,4)+',1fr)');
+      }
+      const bk=d.cartao_black||{};
+      const bp=document.querySelector('#black > div > p'); if(bp&&bk.texto)bp.innerHTML=rich(bk.texto);
+      const tr=document.querySelector('#black .marquee .track');
+      if(tr&&Array.isArray(bk.parceiros)&&bk.parceiros.length){const one=bk.parceiros.map(x=>'<span>'+esc(x)+'</span>').join('');tr.innerHTML=one+one}
+    },
+    modalidades(d){
+      const box=document.querySelector('#modalidades .mods'); if(!box||!Array.isArray(d.modalidades)||!d.modalidades.length)return;
+      const CAT={forca:'Força',cardio:'Cardio',corpo:'Corpo & mente'};
+      box.innerHTML=d.modalidades.map(m=>{const pos=FOCO[m.foco]||m.posicao||'center 30%';
+        return '<article class="mod rv" data-c="'+esc(m.categoria)+'"><div class="img"><div class="bg" style="background-image:url('+esc(asset(m.foto))+');background-position:'+esc(pos)+'"></div>'+BM
+        +'<div class="meta">'+(m.selo?'<span class="pill-tag">'+esc(m.selo)+'</span>':'')+'<h4>'+esc(m.nome)+'</h4><p>'+rich(m.texto)+'</p></div></div>'
+        +'<div class="under"><div><b>'+esc(m.nivel||'Todos os níveis')+'</b><span>'+esc(CAT[m.categoria]||'')+'</span></div></div></article>'}).join('');
+    },
+    depoimentos(d){
+      const row=document.getElementById('tRow'); if(!row||!Array.isArray(d.depoimentos)||!d.depoimentos.length)return;
+      row.innerHTML=d.depoimentos.map(t=>{const at=playerAttrs(t.link,t.arquivo,t.capa);const yt=ytId(t.link);
+        const capa=asset(t.capa)||(yt?'https://i.ytimg.com/vi/'+yt+'/hqdefault.jpg':'');
+        return '<article class="t'+(at?' has-video':'')+'"'+at+(at?' role="button" tabindex="0" aria-label="Assistir: '+esc(t.nome)+'"':'')+'><div class="bg" style="background-image:url('+esc(capa)+');background-position:center 25%"></div>'
+        +(t.duracao?'<span class="t-dur">'+esc(t.duracao)+'</span>':'')+PLAY
+        +'<div class="cap"><q>"'+esc(t.frase)+'"</q><b>'+esc(t.nome)+'</b>'+(t.legenda?'<span>'+esc(t.legenda)+'</span>':'')+'</div></article>'}).join('');
+    },
+    faq(d){
+      const box=document.getElementById('faq'); if(!box||!Array.isArray(d.perguntas)||!d.perguntas.length)return;
+      box.innerHTML=d.perguntas.map((q,i)=>'<div class="qa'+(i?'':' on')+'"><button type="button">'+esc(q.pergunta)+'<span class="pm">+</span></button><div class="ans"><div><p>'+rich(q.resposta)+'</p></div></div></div>').join('');
+    }
+  };
+  const files=['contato','capa','planos','modalidades','depoimentos','faq'];
+  Promise.all(files.map(f=>fetch('data/'+f+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)))
+    .then(arr=>arr.forEach((d,i)=>{if(d)try{R[files[i]](d)}catch(e){console.warn('painel:',files[i],e)}}))
+    .finally(()=>{window.__fitReady=true;if(window.__fitBoot)window.__fitBoot()});
+})();
+</script>
+<script>
+window.__fitBoot=function(){
+  if(window.__booted)return; window.__booted=true;
   const body=document.body; body.classList.remove('no-js');
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduced) body.classList.add('reduced');
@@ -1463,6 +1581,8 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
     function go(i){
       n=track.children.length; cur=(i+n)%n;
       media.querySelectorAll('.hs').forEach(s=>s.classList.toggle('on',+s.dataset.i===cur));
+      /* destaque com vídeo do YouTube: carrega o vídeo só quando o slide aparece pela 1ª vez */
+      const sv=media.querySelector('.hs.on[data-yt]'); if(sv&&!sv.querySelector('.yt-bg')&&window.__fitMedia)sv.insertAdjacentHTML('beforeend',window.__fitMedia.ytBg(sv.dataset.yt));
       stage.querySelectorAll('.hs-txt').forEach(s=>s.classList.toggle('on',+s.dataset.i===cur));
       [...track.children].forEach(t=>{t.classList.remove('on');if(+t.dataset.i===cur){void t.offsetWidth;t.classList.add('on')}});
       const t=track.children[cur]; if(t&&track.scrollWidth>track.clientWidth){const pl=parseFloat(getComputedStyle(track).paddingLeft)||0;track.scrollBy({left:t.getBoundingClientRect().left-track.getBoundingClientRect().left-pl,behavior:'smooth'})}
@@ -1478,15 +1598,20 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
     fetch('data/destaques.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
       if(!d||!Array.isArray(d.itens))return;
       if(d.mes) document.getElementById('railMes').textContent=d.mes;
-      const wa=String(d.whatsapp||'').replace(/\D/g,'');
+      const wa=String((window.__fit&&window.__fit.waAcad)||d.whatsapp||'').replace(/\D/g,'');
+      const FM=window.__fitMedia||{};
       d.itens.forEach((it,k)=>{
+        const FOCO={topo:'center top',centro:'center center',base:'center bottom'};
+        if(FOCO[it.foco]) it.posicao=FOCO[it.foco];
+        if(FOCO[it.foco_mobile]){it.posicao_mobile=FOCO[it.foco_mobile];it.zoom_mobile=0}
         const i=k+1, ret=it.formato==='retrato', img=safeUrl(it.imagem), pos=esc(it.posicao||'center');
         const href=it.whatsapp&&wa?'https://wa.me/'+wa+'?text='+encodeURIComponent(it.whatsapp):safeUrl(it.link||'#planos');
         const ext=/^https?:/i.test(href);
         const posm=it.posicao_mobile?`;--posm:${esc(it.posicao_mobile)}`:'', zm=+it.zoom_mobile?`;--zm:auto ${+it.zoom_mobile}%`:'';
         const mt=Math.max(0,+it.respiro||0), mtm=Math.max(0,+it.respiro_mobile||0), hasMt=mt||mtm;
         const mts=hasMt?`;--mt:${mt}px;--mtm:${mtm}px`:'';
-        media.insertAdjacentHTML('beforeend',`<div class="hs camp${ret?' retrato':''}" data-i="${i}"><div class="ph${hasMt?' mt':''}${mtm?' mtm':''}" style="background-image:url('${esc(img)}');--pos:${pos}${posm}${zm}${mts}"></div></div>`);
+        const vyt=!ret&&FM.ytId?FM.ytId(it.video):null;
+        media.insertAdjacentHTML('beforeend',`<div class="hs camp${ret?' retrato':''}" data-i="${i}"${vyt?` data-yt="${vyt}"`:''}><div class="ph${hasMt?' mt':''}${mtm?' mtm':''}" style="background-image:url('${esc(img)}');--pos:${pos}${posm}${zm}${mts}"></div></div>`);
         stage.insertAdjacentHTML('beforeend',`<div class="hs-txt camp-l" data-i="${i}"><div class="camp-in">
           <div class="camp-meta ani"><span>${esc(it.tag)}</span>${it.data?`<span>${esc(it.data)}</span>`:''}</div>
           <h2 class="camp-h ani">${esc(it.titulo)}${it.destaque?` <span class="script">${esc(it.destaque)}</span>`:''}</h2>
@@ -1583,12 +1708,17 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
   tr.addEventListener('pointermove',e=>{if(down){moved=Math.max(moved,Math.abs(e.clientX-sx));tr.scrollLeft=sl-(e.clientX-sx)}});
 
   /* ---- player dos depoimentos em vídeo ---- */
-  const vm=document.getElementById('vModal'), vv=document.getElementById('vmVideo'); let lastCard=null;
-  function openVideo(card){lastCard=card;vm.querySelector('.vm-box').classList.toggle('wide',card.hasAttribute('data-wide'));const hv2=document.querySelector('.hero-video');if(hv2)hv2.pause();vv.poster=card.dataset.poster||'';vv.src=card.dataset.video;vm.classList.add('on');vm.setAttribute('aria-hidden','false');if(window.__lenis)window.__lenis.stop();const p=vv.play();if(p&&p.catch)p.catch(()=>{});vm.querySelector('.vm-close').focus({preventScroll:true})}
-  function closeVideo(){vm.classList.remove('on');vm.setAttribute('aria-hidden','true');vv.pause();const hv2=document.querySelector('.hero-video');if(hv2&&!reduced){const p2=hv2.play();if(p2&&p2.catch)p2.catch(()=>{})}setTimeout(()=>{if(!vm.classList.contains('on')){vv.removeAttribute('src');vv.load()}},500);if(window.__lenis)window.__lenis.start();if(lastCard)lastCard.focus({preventScroll:true})}
-  tr.addEventListener('click',e=>{const c=e.target.closest('.t[data-video]');if(c&&moved<8)openVideo(c)});
-  document.querySelectorAll('.hero-ctas [data-video]').forEach(b=>b.addEventListener('click',()=>openVideo(b)));
-  tr.addEventListener('keydown',e=>{const c=e.target.closest('.t[data-video]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openVideo(c)}});
+  const vm=document.getElementById('vModal'), vv=document.getElementById('vmVideo'), vf=document.getElementById('vmFrame'); let lastCard=null;
+  function openVideo(card){lastCard=card;const box=vm.querySelector('.vm-box');box.classList.toggle('wide',card.hasAttribute('data-wide'));const hv2=document.querySelector('.hero-video');if(hv2)hv2.pause();
+    const yt=card.dataset.yt, ig=card.dataset.ig, emb=yt?'https://www.youtube-nocookie.com/embed/'+yt+'?autoplay=1&rel=0&playsinline=1&modestbranding=1':(ig||'');
+    box.classList.toggle('ig',!!ig);
+    if(emb){vv.hidden=true;vv.pause();vf.hidden=false;vf.src=emb}
+    else{vf.hidden=true;vf.removeAttribute('src');vv.hidden=false;vv.poster=card.dataset.poster||'';vv.src=card.dataset.video}
+    vm.classList.add('on');vm.setAttribute('aria-hidden','false');if(window.__lenis)window.__lenis.stop();if(!emb){const p=vv.play();if(p&&p.catch)p.catch(()=>{})}vm.querySelector('.vm-close').focus({preventScroll:true})}
+  function closeVideo(){vm.classList.remove('on');vm.setAttribute('aria-hidden','true');vv.pause();vf.removeAttribute('src');const hv2=document.querySelector('.hero-video');if(hv2&&!reduced){const p2=hv2.play();if(p2&&p2.catch)p2.catch(()=>{})}setTimeout(()=>{if(!vm.classList.contains('on')){vv.removeAttribute('src');vv.load()}},500);if(window.__lenis)window.__lenis.start();if(lastCard)lastCard.focus({preventScroll:true})}
+  tr.addEventListener('click',e=>{const c=e.target.closest('.t.has-video');if(c&&moved<8)openVideo(c)});
+  document.querySelectorAll('.hero-ctas [data-watch]').forEach(b=>b.addEventListener('click',()=>openVideo(b)));
+  tr.addEventListener('keydown',e=>{const c=e.target.closest('.t.has-video');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openVideo(c)}});
   vm.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeVideo()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&vm.classList.contains('on'))closeVideo()});
 
@@ -1621,7 +1751,40 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
   /* ---- form steps ---- */
   let step=1; const steps=[...document.querySelectorAll('.step')], bar=document.getElementById('fBar'), lbl=document.getElementById('fSteps'), back=document.getElementById('fBack'), next=document.getElementById('fNext'), nextT=document.getElementById('fNextT');
   function show(){steps.forEach(s=>s.classList.toggle('on',+s.dataset.s===step));bar.style.width=(step/3*100)+'%';lbl.textContent='Etapa '+step+' de 3';back.style.visibility=step>1?'visible':'hidden';nextT.textContent=step===3?'Enviar candidatura':'Continuar'}
-  next.addEventListener('click',()=>{if(step<3){step++;show()}else{steps.forEach(s=>s.classList.remove('on'));document.getElementById('fNav').style.display='none';bar.style.width='100%';lbl.textContent='Enviado';document.getElementById('thanks').classList.add('on')}});
+  /* candidatura → WhatsApp da expansão (Lana) com a mensagem já preenchida */
+  const fm=document.getElementById('form'), WA_EXP=(window.__fit&&window.__fit.waExp)||'554491295263';
+  const val=n=>(fm.elements[n].value||'').trim();
+  const pick=n=>{const r=fm.querySelector('input[name="'+n+'"]:checked');return r?r.nextElementSibling.textContent.trim():'Não informado'};
+  function check1(){
+    const errs=[], bad=[];
+    if(val('nome').length<3){bad.push('nome');errs.push('seu nome')}
+    if(val('whats').replace(/\D/g,'').length<10){bad.push('whats');errs.push('um WhatsApp com DDD')}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))){bad.push('email');errs.push('um e-mail válido')}
+    if(val('cidade').length<3){bad.push('cidade');errs.push('a cidade de interesse')}
+    ['nome','whats','email','cidade'].forEach(n=>fm.elements[n].closest('.field').classList.toggle('bad',bad.includes(n)));
+    document.getElementById('fErr1').textContent=errs.length?'Preencha '+errs.join(', ').replace(/, ([^,]*)$/,' e $1')+'.':'';
+    if(bad.length)fm.elements[bad[0]].focus();
+    return !bad.length;
+  }
+  fm.addEventListener('input',e=>{const f=e.target.closest('.field');if(f)f.classList.remove('bad')});
+  function waUrl(){
+    const msg=['Olá, quero me tornar franqueada Fit Girls! Segue a minha candidatura pelo site:','',
+      '*Nome:* '+val('nome'),'*WhatsApp:* '+val('whats'),'*E-mail:* '+val('email'),'*Cidade de interesse:* '+val('cidade'),'',
+      '*Já é empresária?* '+pick('emp'),'*Relação com o fitness:* '+pick('fit'),'*À frente da operação?* '+pick('op'),
+      '*Capital disponível:* '+pick('cap'),'*Quando pretende investir:* '+pick('when')].join('\n');
+    return 'https://wa.me/'+WA_EXP+'?text='+encodeURIComponent(msg);
+  }
+  next.addEventListener('click',()=>{
+    if(step===1&&!check1())return;
+    if(step<3){step++;show();return}
+    const ok=document.getElementById('fConsent').checked;
+    document.getElementById('fConsent').closest('.consent').classList.toggle('bad',!ok);
+    document.getElementById('fErr3').textContent=ok?'':'Para enviar, marque a concordância com a Política de Privacidade.';
+    if(!ok)return;
+    const url=waUrl(); document.getElementById('fWa').href=url; window.open(url,'_blank','noopener');
+    steps.forEach(s=>s.classList.remove('on'));document.getElementById('fNav').style.display='none';bar.style.width='100%';lbl.textContent='Quase lá';document.getElementById('thanks').classList.add('on');
+  });
+  document.getElementById('fConsent').addEventListener('change',e=>{if(e.target.checked){e.target.closest('.consent').classList.remove('bad');document.getElementById('fErr3').textContent=''}});
   back.addEventListener('click',()=>{if(step>1){step--;show()}});
 
   /* ---- chart ---- */
@@ -1701,7 +1864,9 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
   gsap.fromTo('.final h2',{letterSpacing:'.08em'},{letterSpacing:'-.04em',ease:'none',scrollTrigger:{trigger:'.final',start:'top bottom',end:'center center',scrub:true}});
 
   window.addEventListener('load',()=>ScrollTrigger.refresh());
-})();
+  if(document.readyState==='complete')ScrollTrigger.refresh();
+};
+if(window.__fitReady)window.__fitBoot();
 </script>
 </body>
 </html>

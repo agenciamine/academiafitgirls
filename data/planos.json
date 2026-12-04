@@ -1,0 +1,63 @@
+{
+  "planos": [
+    {
+      "nome": "Mensal",
+      "preco": "199,99",
+      "periodo": "/mês",
+      "descricao": "Ideal para quem busca flexibilidade. Acesso completo à academia e à estrutura.",
+      "beneficios": [
+        "Musculação completa",
+        "Acompanhamento das professoras",
+        "App Fit Girls"
+      ],
+      "destaque": false,
+      "selo": "",
+      "botao": "Quero este plano",
+      "mensagem": "Olá! Me interessei pelo plano Mensal da Fit Girls e gostaria de mais informações."
+    },
+    {
+      "nome": "Semestral",
+      "preco": "159,99",
+      "periodo": "/mês",
+      "descricao": "Para quem já decidiu manter a constância. Mesmo acesso completo, com melhor custo-benefício.",
+      "beneficios": [
+        "Tudo do mensal",
+        "Melhor custo-benefício",
+        "6 meses de evolução"
+      ],
+      "destaque": false,
+      "selo": "",
+      "botao": "Quero este plano",
+      "mensagem": "Olá! Me interessei pelo plano Semestral da Fit Girls e gostaria de mais informações."
+    },
+    {
+      "nome": "Anual",
+      "preco": "139,99",
+      "periodo": "/mês",
+      "descricao": "Para quem quer **evoluir de verdade**.",
+      "beneficios": [
+        "Todas as modalidades inclusas",
+        "Cartão Black Fit Girls",
+        "Descontos em parceiros",
+        "Participação nas campanhas"
+      ],
+      "destaque": true,
+      "selo": "★ Mais escolhido",
+      "botao": "Quero o plano anual",
+      "mensagem": "Olá! Me interessei pelo plano Anual da Fit Girls e gostaria de mais informações."
+    }
+  ],
+  "cartao_black": {
+    "texto": "A Fit continua com você fora da academia. Aluna do plano anual tem acesso exclusivo a descontos em parceiros selecionados da cidade.",
+    "parceiros": [
+      "Alecrim Dourado",
+      "Nutri Life Suplementos",
+      "Yázigi",
+      "Vizzo Moda Fitness",
+      "Educação Adventista",
+      "Suco Way",
+      "Fonte Nova Postos",
+      "Paloma Casagrande"
+    ]
+  }
+}

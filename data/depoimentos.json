@@ -1,0 +1,7 @@
+{
+  "depoimentos": [
+    { "link": "", "arquivo": "assets/videos/professoras.mp4", "capa": "assets/videos/professoras-thumb.jpg", "frase": "A gente é mulher, então a gente sabe o que a mulher sente.", "nome": "Professoras Fit Girls", "legenda": "A educação física como profissão", "duracao": "3:37" },
+    { "link": "", "arquivo": "assets/videos/evento-pilates.mp4", "capa": "assets/videos/evento-pilates-thumb.jpg", "frase": "Cheguei super travada e estou saindo daqui super alongada.", "nome": "Pilates ao ar livre", "legenda": "Evento Fit Girls", "duracao": "1:52" },
+    { "link": "", "arquivo": "assets/videos/aula-danca.mp4", "capa": "assets/videos/aula-danca-thumb.jpg", "frase": "Dançar é se soltar, se divertir e se sentir livre no próprio corpo.", "nome": "Aula de Dança", "legenda": "Por dentro da Fit Girls", "duracao": "1:09" }
+  ]
+}
