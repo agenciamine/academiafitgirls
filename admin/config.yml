@@ -1,0 +1,212 @@
+# Painel de administração do site Fit Girls (Decap CMS)
+# Cada "Publicar" grava direto no repositório e o site atualiza em 1 a 2 minutos.
+backend:
+  name: github
+  repo: agenciamine/academiafitgirls
+  branch: main
+  # login: serviço em painel-auth/worker.js (Cloudflare Worker na conta da agência)
+  base_url: https://painel-fitgirls.contato-ad9.workers.dev
+  auth_endpoint: auth
+  auth_scope: public_repo
+  commit_messages:
+    update: 'Painel: atualiza {{slug}}'
+    uploadMedia: 'Painel: envia {{path}}'
+local_backend: true          # só na prévia local (localhost); no site usa o login do GitHub
+publish_mode: simple         # publica direto, sem etapa de revisão
+locale: pt
+site_url: https://academiafitgirls.com.br
+display_url: https://academiafitgirls.com.br
+logo_url: /assets/logo/logo.svg
+media_folder: assets/uploads
+public_folder: assets/uploads
+
+# padrões de link aceitos nos campos de vídeo
+x-youtube: &yt '^https?://(www\.|m\.)?(youtube\.com/(watch\?v=|shorts/|embed/|live/)|youtu\.be/)[\w-]{6,}'
+
+collections:
+  - name: site
+    label: Conteúdo
+    editor: { preview: false }
+    files:
+
+      # ---------------------------------------------------------------- CARROSSEL
+      - name: destaques
+        label: '1 · Acontecendo na Fit (carrossel da capa)'
+        file: data/destaques.json
+        fields:
+          - { name: _sobre, widget: hidden }
+          - { name: whatsapp, widget: hidden }
+          - { name: mes, label: 'Selo do mês', widget: string, hint: 'Aparece ao lado de "Acontecendo na Fit". Ex.: Dezembro' }
+          - name: itens
+            label: Destaques
+            label_singular: destaque
+            widget: list
+            summary: '{{fields.aba}} · {{fields.data}}'
+            hint: 'Arraste para mudar a ordem. O primeiro destaque da capa (vídeo institucional) é fixo.'
+            fields:
+              - { name: aba, label: 'Nome na aba', widget: string, hint: 'Texto curto que aparece na miniatura. Ex.: Aulão de Jump' }
+              - { name: tag, label: 'Etiqueta', widget: string, hint: 'Ex.: Evento, Campanha do mês, Promoção' }
+              - { name: data, label: 'Data', widget: string, required: false, hint: 'Ex.: Sáb · 13/12 · 9h' }
+              - { name: titulo, label: 'Título', widget: string }
+              - { name: destaque, label: 'Palavra em destaque (letra cursiva)', widget: string, required: false, hint: 'Aparece depois do título, em rosa. Ex.: título "Aulão de" + destaque "Jump"' }
+              - { name: texto, label: 'Texto', widget: text }
+              - { name: imagem, label: 'Foto', widget: image, choose_url: false, media_folder: /assets/destaques, public_folder: assets/destaques, hint: 'Foto horizontal, de preferência acima de 1600 px de largura.' }
+              - name: video
+                label: 'Vídeo · link do YouTube'
+                widget: string
+                required: false
+                pattern: [*yt, 'Cole um link do YouTube (pode ser vídeo não listado).']
+                hint: 'Se preencher, o vídeo toca sem som no lugar da foto. Suba no YouTube como "Não listado" e cole o link aqui.'
+              - name: formato
+                label: Formato
+                widget: select
+                default: cheia
+                options: [{ label: 'Tela cheia', value: cheia }, { label: 'Retrato (foto vertical ao lado do texto)', value: retrato }]
+              - name: foco
+                label: 'Foco da foto no computador'
+                widget: select
+                required: false
+                options: [{ label: 'Topo', value: topo }, { label: 'Centro', value: centro }, { label: 'Base', value: base }]
+                hint: 'Que parte da foto não pode ser cortada. Em branco = enquadramento ajustado pela Mine.'
+              - name: foco_mobile
+                label: 'Foco da foto no celular'
+                widget: select
+                required: false
+                options: [{ label: 'Topo', value: topo }, { label: 'Centro', value: centro }, { label: 'Base', value: base }]
+              - { name: botao, label: 'Texto do botão', widget: string, default: 'Quero participar' }
+              - { name: whatsapp, label: 'Mensagem do WhatsApp', widget: string, required: false, hint: 'O botão abre o WhatsApp da academia com esta mensagem.' }
+              - { name: link, label: 'Ou um link (no lugar do WhatsApp)', widget: string, required: false }
+              - { name: duracao, label: 'Tempo na tela (segundos)', widget: number, value_type: float, min: 3, max: 20, required: false, default: 6.5 }
+              - { name: posicao, widget: hidden }
+              - { name: posicao_mobile, widget: hidden }
+              - { name: zoom_mobile, widget: hidden }
+              - { name: respiro, widget: hidden }
+              - { name: respiro_mobile, widget: hidden }
+
+      # ---------------------------------------------------------------- CAPA
+      - name: capa
+        label: '2 · Capa (vídeo e texto)'
+        file: data/capa.json
+        fields:
+          - name: video_fundo
+            label: 'Vídeo de fundo · link do YouTube'
+            widget: string
+            required: false
+            pattern: [*yt, 'Cole um link do YouTube (pode ser vídeo não listado).']
+            hint: 'Toca sem som, em repetição, atrás do título. Em branco = vídeo institucional atual. O vídeo de fundo precisa ser do YouTube: o Instagram não permite vídeo de fundo.'
+          - name: video_completo
+            label: 'Vídeo do botão "Assistir ao vídeo" · YouTube ou Instagram'
+            widget: string
+            required: false
+            pattern: ['^https?://((www\.|m\.)?(youtube\.com/(watch\?v=|shorts/|embed/|live/)|youtu\.be/)[\w-]{6,}|(www\.)?instagram\.com/(p|reel|reels|tv)/[\w-]+)', 'Cole um link do YouTube ou do Instagram.']
+            hint: 'Abre com som quando a visitante clica. Em branco = vídeo institucional atual.'
+          - { name: selo, label: 'Frase acima do título', widget: string }
+          - { name: texto, label: 'Texto abaixo do título', widget: text, hint: 'Para deixar uma palavra em negrito, escreva entre dois asteriscos: **assim**.' }
+
+      # ---------------------------------------------------------------- PLANOS
+      - name: planos
+        label: '3 · Planos e Cartão Black'
+        file: data/planos.json
+        fields:
+          - name: planos
+            label: Planos
+            label_singular: plano
+            widget: list
+            summary: '{{fields.nome}} · R$ {{fields.preco}}'
+            fields:
+              - { name: nome, label: 'Nome do plano', widget: string }
+              - { name: preco, label: 'Preço (R$)', widget: string, pattern: ['^\d{1,4},\d{2}$', 'Use o formato 139,99'], hint: 'Só o número, com vírgula. Ex.: 139,99' }
+              - { name: periodo, label: 'Período', widget: string, default: '/mês' }
+              - { name: descricao, label: 'Descrição', widget: text, hint: 'Para deixar uma palavra em negrito, escreva entre dois asteriscos: **assim**.' }
+              - { name: beneficios, label: 'Benefícios', label_singular: benefício, widget: list, field: { name: item, label: Benefício, widget: string } }
+              - { name: destaque, label: 'Destacar este plano (cartão roxo com a esfera)', widget: boolean, default: false }
+              - { name: selo, label: 'Selo do destaque', widget: string, required: false, hint: 'Ex.: ★ Mais escolhido' }
+              - { name: botao, label: 'Texto do botão', widget: string, default: 'Quero este plano' }
+              - { name: mensagem, label: 'Mensagem do WhatsApp', widget: string }
+          - name: cartao_black
+            label: 'Cartão Black'
+            widget: object
+            collapsed: false
+            fields:
+              - { name: texto, label: Texto, widget: text, hint: 'Para deixar uma palavra em negrito, escreva entre dois asteriscos: **assim**.' }
+              - { name: parceiros, label: 'Parceiros', label_singular: parceiro, widget: list, field: { name: nome, label: Parceiro, widget: string } }
+
+      # ---------------------------------------------------------------- MODALIDADES
+      - name: modalidades
+        label: '4 · Modalidades'
+        file: data/modalidades.json
+        fields:
+          - name: modalidades
+            label: Modalidades
+            label_singular: modalidade
+            widget: list
+            summary: '{{fields.nome}}'
+            fields:
+              - { name: nome, label: Nome, widget: string }
+              - { name: selo, label: 'Selo sobre a foto', widget: string, required: false, hint: 'Ex.: Turmas lotadas' }
+              - { name: texto, label: 'Texto curto', widget: string }
+              - name: categoria
+                label: 'Filtro'
+                widget: select
+                options: [{ label: Força, value: forca }, { label: Cardio, value: cardio }, { label: 'Corpo & mente', value: corpo }]
+              - { name: nivel, label: 'Nível', widget: string, default: 'Todos os níveis' }
+              - { name: foto, label: Foto, widget: image, choose_url: false, media_folder: /assets/equipe, public_folder: assets/equipe, hint: 'Foto vertical ou quadrada.' }
+              - name: foco
+                label: 'Foco da foto'
+                widget: select
+                required: false
+                options: [{ label: 'Topo', value: topo }, { label: 'Centro', value: centro }, { label: 'Base', value: base }]
+                hint: 'Em branco = enquadramento ajustado pela Mine.'
+              - { name: posicao, widget: hidden }
+
+      # ---------------------------------------------------------------- DEPOIMENTOS
+      - name: depoimentos
+        label: '5 · Depoimentos em vídeo'
+        file: data/depoimentos.json
+        fields:
+          - name: depoimentos
+            label: Depoimentos
+            label_singular: depoimento
+            widget: list
+            summary: '{{fields.nome}}'
+            fields:
+              - name: link
+                label: 'Vídeo · link do YouTube ou do Instagram'
+                widget: string
+                required: false
+                pattern: ['^https?://((www\.|m\.)?(youtube\.com/(watch\?v=|shorts/|embed/|live/)|youtu\.be/)[\w-]{6,}|(www\.)?instagram\.com/(p|reel|reels|tv)/[\w-]+)', 'Cole um link do YouTube ou do Instagram.']
+                hint: 'YouTube: pode ser "Não listado". Instagram: link do post ou do reels (a conta precisa ser pública).'
+              - { name: capa, label: 'Capa', widget: image, required: false, choose_url: false, media_folder: /assets/videos, public_folder: assets/videos, hint: 'No YouTube a capa é automática. Para Instagram, envie uma foto vertical.' }
+              - { name: frase, label: 'Frase em destaque', widget: string }
+              - { name: nome, label: 'Nome', widget: string }
+              - { name: legenda, label: 'Legenda', widget: string, required: false }
+              - { name: duracao, label: 'Duração', widget: string, required: false, hint: 'Ex.: 1:52' }
+              - { name: arquivo, widget: hidden }
+
+      # ---------------------------------------------------------------- FAQ
+      - name: faq
+        label: '6 · Perguntas frequentes (franquia)'
+        file: data/faq.json
+        fields:
+          - name: perguntas
+            label: Perguntas
+            label_singular: pergunta
+            widget: list
+            summary: '{{fields.pergunta}}'
+            fields:
+              - { name: pergunta, label: Pergunta, widget: string }
+              - { name: resposta, label: Resposta, widget: text, hint: 'Para deixar uma palavra em negrito, escreva entre dois asteriscos: **assim**.' }
+
+      # ---------------------------------------------------------------- CONTATOS
+      - name: contato
+        label: '7 · Contatos e rodapé'
+        file: data/contato.json
+        fields:
+          - { name: whatsapp_academia, label: 'WhatsApp da academia', widget: string, pattern: ['^[+\d\s()-]{10,20}$', 'Use só números. Ex.: +55 44 9138-3555'] }
+          - { name: mensagem_academia, label: 'Mensagem padrão (academia)', widget: string }
+          - { name: whatsapp_expansao, label: 'WhatsApp da expansão (franquia)', widget: string, pattern: ['^[+\d\s()-]{10,20}$', 'Use só números. Ex.: +55 44 9129-5263'] }
+          - { name: mensagem_expansao, label: 'Mensagem padrão (expansão)', widget: string }
+          - { name: instagram, label: 'Instagram da academia (link)', widget: string }
+          - { name: endereco, label: 'Endereço da unidade', widget: text, required: false }
+          - { name: horarios, label: 'Horários de funcionamento', widget: text, required: false, hint: 'Ex.: Seg a sex · 5h às 23h | Sáb · 8h às 12h' }
+          - { name: app, label: 'Link do app das alunas', widget: string }

@@ -1,5 +1,5 @@
 {
- "publicado": "2026-12-04T17:31:15.109Z",
+ "publicado": "2026-12-04T17:54:01.112Z",
  "data": {
   "data/capa.json": "cbe930136ace69e917163e352a606a148c3f4796",
   "data/contato.json": "5fb17da6b1be95693a7fed19d52fc1292b92aba1",
@@ -10,6 +10,9 @@
   "data/planos.json": "18419a361743621476c36f4e30aafb30d25f5e06"
  },
  "files": [
+  "admin/config.yml",
+  "admin/index.html",
+  "admin/tema.css",
   "assets/alana-apoio-pc-poster.jpg",
   "assets/alana-apoio-pc.mp4",
   "assets/alana-apoio-poster.jpg",
