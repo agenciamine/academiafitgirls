@@ -1,7 +1,6 @@
 {
   "depoimentos": [
     {
-      "link": "",
       "arquivo": "assets/videos/professoras.mp4",
       "capa": "assets/videos/professoras-thumb.jpg",
       "frase": "A gente é mulher, então a gente sabe o que a mulher sente.",
@@ -10,7 +9,6 @@
       "duracao": "3:37"
     },
     {
-      "link": "",
       "arquivo": "assets/videos/evento-pilates.mp4",
       "capa": "assets/videos/evento-pilates-thumb.jpg",
       "frase": "Cheguei super travada e estou saindo daqui super alongada.",
@@ -19,19 +17,12 @@
       "duracao": "1:52"
     },
     {
-      "link": "",
       "arquivo": "assets/videos/aula-danca.mp4",
       "capa": "assets/videos/aula-danca-thumb.jpg",
       "frase": "Dançar é se soltar, se divertir e se sentir livre no próprio corpo.",
       "nome": "Aula de Dança",
       "legenda": "Por dentro da Fit Girls",
       "duracao": "1:09"
-    },
-    {
-      "frase": "Um programa de benefícios que realmente surpreende!",
-      "link": "https://www.instagram.com/p/Df0Ww_XiGis/",
-      "duracao": "1:30",
-      "nome": "Passaporte Fit Girls"
     }
   ]
 }
