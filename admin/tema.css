@@ -170,6 +170,12 @@ h1,h2,[class*="cardTopHeading"],[class*="-CollectionTopHeading"]{font-family:var
 [class*="-StyledAuthenticationPage"],[class*="AuthenticationPage"]{background:transparent!important}
 [class*="-StyledAuthenticationPage"] img,[class*="AuthenticationPage"] img{width:auto!important;height:120px!important;margin-bottom:8px!important}
 [class*="-StyledAuthenticationPage"] button,[class*="AuthenticationPage"] button{background:var(--ink)!important;color:#fff!important;border-radius:100px!important;padding:0 34px!important;height:54px!important;font-weight:700!important;font-size:15px!important;box-shadow:0 14px 30px rgba(31,20,39,.25)!important;text-transform:none!important}
+/* botão de entrada: o login (e-mail e senha, ou GitHub) acontece na janelinha do serviço de login */
+[class*="-StyledAuthenticationPage"] button{font-size:0!important}
+[class*="-StyledAuthenticationPage"] button svg,[class*="-StyledAuthenticationPage"] button [class*="Icon"]{display:none!important}
+[class*="-StyledAuthenticationPage"] button::after{content:"Entrar no painel";font-size:15px}
+/* sem o logo do Decap no rodapé da tela de entrada */
+[class*="NetlifyCreditIcon"]{display:none!important}
 [class*="-StyledAuthenticationPage"] a,[class*="AuthenticationPage"] a{color:var(--ink-2)!important;font-weight:600}
 
 /* mídia */
