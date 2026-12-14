@@ -13,7 +13,7 @@
 <meta name="description" content="Academia 100% feminina e modelo de franquia Fit Girls.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&family=Manrope:wght@400;500;600;700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&family=Manrope:wght@400;500;600;700;800&family=Pinyon+Script&family=Fredoka:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
   --cream:#FFF8FB; --cream-2:#FCEFF5; --blush:#FCE0ED; --pink:#FF9FC3; --rose:#903CBF; --magenta:#903CBF; --purple-deep:#6E2A99;
@@ -270,16 +270,21 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .black .h2{font-size:clamp(34px,4.4vw,60px)}
 .black p{color:rgba(255,255,255,.72);line-height:1.7;margin-top:20px;max-width:440px}
 .card-stage{perspective:1200px;display:grid;place-items:center;min-height:320px;position:relative}
-.bcard{width:min(100%,420px);aspect-ratio:1.586;border-radius:22px;padding:26px;position:relative;transform-style:preserve-3d;transform:rotateY(-18deg) rotateX(10deg);background:linear-gradient(135deg,#2A1E31 0%,#0F0B12 55%,#1E1722 100%);box-shadow:0 50px 80px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.15);overflow:hidden;transition:transform .2s ease-out}
-.bcard::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 45%,transparent 60%);transform:translateX(var(--sh,-30%))}
-.bcard .chip{width:46px;height:34px;border-radius:7px;background:linear-gradient(135deg,#d9c9a3,#a8936a);margin-top:28px}
-.bcard .num{font-family:var(--display);letter-spacing:.16em;font-size:clamp(15px,1.6vw,20px);margin-top:22px;color:rgba(255,255,255,.85);display:block;min-height:0;padding:0}
-.bcard .brand{position:absolute;left:26px;bottom:22px;font-family:var(--display);font-weight:600;letter-spacing:.12em;font-size:14px}
-.bcard .brand .script{font-size:26px;color:var(--pink);letter-spacing:0;font-weight:400}
-.bcard .mc{position:absolute;right:24px;bottom:22px;display:flex}
-.bcard .mc i{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.25)}
-.bcard .mc i+i{margin-left:-12px;background:rgba(255,159,195,.5)}
-.bcard .tag{position:absolute;right:24px;top:24px;font-size:10px;letter-spacing:.2em;font-weight:700;color:rgba(255,255,255,.6)}
+/* passaporte Fit Girls (livrinho): capa igual à original, com folhas na borda e brilho ao mover o mouse */
+.bcard{--lav:#5B2771;--fit:#E8739F;width:min(72%,300px);aspect-ratio:.71;border-radius:9px 14px 14px 9px;position:relative;container-type:inline-size;transform-style:preserve-3d;transform:rotateY(-18deg) rotateX(10deg);
+  background:linear-gradient(90deg,rgba(91,39,113,.16) 0,rgba(91,39,113,0) 5%),radial-gradient(120% 90% at 30% 18%,#F8D3E6 0%,#F1BCD8 55%,#E7AACB 100%);
+  box-shadow:2px 2px 0 #F3EEF4,4px 4px 0 #E6DEE8,6px 6px 0 #F1ECF2,8px 8px 0 #DDD3E0,10px 10px 1px #CBBFCF,0 50px 80px -18px rgba(30,0,50,.55);overflow:hidden;transition:transform .2s ease-out;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:'Fredoka',var(--body);color:var(--lav)}
+.bcard::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.4) 45%,transparent 60%);transform:translateX(var(--sh,-30%))}
+.bcard .globe{position:absolute;width:52cqw;color:#9A63B4;opacity:.55}
+.bcard .globe.g1{top:-14cqw;right:-15cqw}
+.bcard .globe.g2{bottom:-16cqw;left:-17cqw;width:58cqw}
+.bcard .p-title{position:relative;font-weight:700;font-size:15.5cqw;line-height:1;letter-spacing:-.01em;margin-top:2cqw}
+.bcard .p-title b{color:var(--fit);font-weight:700}
+.bcard .p-icon{position:relative;display:block;width:46cqw;height:46cqw;margin:6cqw 0 4cqw}
+.bcard .p-icon img{width:100%;height:100%;display:block}
+.bcard .p-name{position:relative;font-weight:700;font-size:10.6cqw;letter-spacing:.01em;line-height:1}
+.bcard .p-chip{position:relative;width:15cqw;margin-top:9cqw;color:var(--lav)}
 .marquee{grid-column:1/-1;overflow:hidden;border-top:1px solid rgba(255,255,255,.1);padding-top:30px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .marquee .track{display:flex;gap:56px;width:max-content;animation:mq 30s linear infinite}
 .marquee span{font-family:var(--display);font-size:20px;font-weight:300;color:rgba(255,255,255,.55);white-space:nowrap;display:flex;align-items:center;gap:56px}
@@ -610,6 +615,11 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
 .loop-media{overflow:hidden;background-size:cover;background-position:center}
 .loop-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;pointer-events:none;display:block}
 .chap-img.loop-media{position:relative}
+/* capítulo 3: vídeo do pai em cima, foto com a mãe embaixo */
+.split{display:grid;grid-template-rows:1fr 1fr;gap:4px;background:#fff}
+.split>.half{position:relative;overflow:hidden;background-size:cover;background-position:center 40%}
+.split>.half.loop-media{background-position:center 12%}
+.split>.half.loop-media video{object-position:center 12%}
 
 /* ---------- planta do modelo (card "O espaço") ---------- */
 .plan-view{background:#fff;position:relative;min-height:440px;box-shadow:inset 0 0 0 1px rgba(31,20,39,.06)}
@@ -714,15 +724,7 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
   .final .script{font-size:clamp(30px,10vw,52px);line-height:1.15;white-space:nowrap;margin-bottom:.12em}
   .turn .sphere:not(.s2){top:2vh;right:-9vw;width:150px;height:150px}
   .turn .sphere.s2{bottom:6vh;width:86px;height:86px}
-  .bcard{padding:18px;border-radius:18px}
-  .bcard .tag{right:18px;top:18px;font-size:9px}
-  .bcard .chip{width:36px;height:27px;border-radius:6px;margin-top:12px}
-  .bcard .num{font-size:13px;letter-spacing:.12em;margin-top:12px}
-  .bcard .brand{left:18px;bottom:15px}
-  .bcard .brand img{height:22px}
-  .bcard .mc{right:18px;bottom:16px}
-  .bcard .mc i{width:22px;height:22px}
-  .bcard .mc i+i{margin-left:-9px}
+  .bcard{width:min(62%,230px)}
 }
 @media (max-width:520px){
   .mods-sec .mods{gap:10px}
@@ -789,6 +791,7 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
   .chapters{padding-top:0}
   .chap{opacity:1;min-height:auto;padding:28px 0 40px}
   .chap-img{display:block;aspect-ratio:16/11;border-radius:22px;background-size:cover;background-position:center;margin-bottom:8px}
+  .chap-img.split{display:grid;aspect-ratio:4/5;overflow:hidden}
 }
 @media (min-width:521px){.nav-cta .btn .lbl-short{display:none}}
 @media (prefers-reduced-motion:reduce){
@@ -1055,12 +1058,13 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
         <p>A Fit continua com você fora da academia. Aluna do plano anual tem acesso exclusivo a descontos em parceiros selecionados da cidade.</p>
       </div>
       <div class="card-stage" id="cardStage">
-        <div class="bcard" id="bcard">
-          <span class="tag">BLACK</span>
-          <div class="chip"></div>
-          <span class="num">5123 4567 8901 2345</span>
-          <span class="brand"><img src="assets/logo/logo-claro.svg" alt="Fit Girls"></span>
-          <span class="mc"><i></i><i></i></span>
+        <div class="bcard" id="bcard" role="img" aria-label="Passaporte Fit Girls">
+          <svg class="globe g1" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="50" cy="50" r="46"/><ellipse cx="50" cy="50" rx="21" ry="46"/><path d="M50 4v92M9 30h82M4 50h92M9 70h82"/></svg>
+          <svg class="globe g2" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="50" cy="50" r="46"/><ellipse cx="50" cy="50" rx="21" ry="46"/><path d="M50 4v92M9 30h82M4 50h92M9 70h82"/></svg>
+          <div class="p-title"><b>FIT</b> GIRLS</div>
+          <span class="p-icon"><img src="assets/logo/simbolo-passaporte.svg" alt=""></span>
+          <div class="p-name">PASSAPORTE</div>
+          <svg class="p-chip" viewBox="0 0 48 30" aria-hidden="true"><rect x="1" y="1" width="46" height="28" rx="3" fill="currentColor"/><g fill="none" stroke="#F1BCD8" stroke-width="2.4"><circle cx="24" cy="15" r="6"/><path d="M6 15h12M30 15h12"/></g></svg>
         </div>
       </div>
       <div class="marquee"><div class="track">
@@ -1103,9 +1107,9 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
       <div class="sm-frame">
         <div class="img on" style="background-image:url(assets/danca-bale.jpg)"></div>
         <div class="img" style="background-image:url(assets/formatura.jpg)"></div>
-        <div class="img loop-media" style="background-image:url(assets/alana-apoio-pc-poster.jpg)"><video data-loop muted loop playsinline preload="none" poster="assets/alana-apoio-pc-poster.jpg" aria-hidden="true" style="object-position:center"><source src="assets/alana-apoio-pc.mp4" type="video/mp4"></video></div>
-        <div class="img" style="background-image:url(assets/fachada.jpg)"></div>
-        <div class="img" style="background-image:url(assets/interior.jpg)"></div>
+        <div class="img split"><div class="half loop-media" style="background-image:url(assets/alana-apoio-pc-poster.jpg)"><video data-loop muted loop playsinline preload="none" poster="assets/alana-apoio-pc-poster.jpg" aria-hidden="true"><source src="assets/alana-apoio-pc.mp4" type="video/mp4"></video></div><div class="half" role="img" aria-label="Alana com a mãe" style="background-image:url(assets/alana-mae.jpg)"></div></div>
+        <div class="img" style="background-image:url(assets/fachada-completa.jpg);background-position:center 35%"></div>
+        <div class="img" style="background-image:url(assets/recepcao.jpg);background-position:center 60%"></div>
         <div class="img" style="background-image:url(assets/alana-familia.jpg);background-position:center 25%"></div>
         <span class="pill-tag chap-n" id="chapN">Capítulo 01</span>
         <span class="year" id="chapY">Início</span>
@@ -1125,7 +1129,7 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
         <p>Na Educação Física, se apaixonou pela fisiologia e pela biomecânica. Pós-graduação em Bodybuilding Coach, mestrado e anos como personal, atendendo <b>só mulheres</b>, das 6h da manhã às 10h da noite.</p>
       </article>
       <article class="chap" data-i="2" data-y="Família">
-        <div class="chap-img loop-media" style="background-image:url(assets/alana-apoio-poster.jpg)"><video data-loop muted loop playsinline preload="none" poster="assets/alana-apoio-poster.jpg" aria-hidden="true"><source src="assets/alana-apoio.mp4" type="video/mp4"></video></div>
+        <div class="chap-img split"><div class="half loop-media" style="background-image:url(assets/alana-apoio-poster.jpg)"><video data-loop muted loop playsinline preload="none" poster="assets/alana-apoio-poster.jpg" aria-hidden="true"><source src="assets/alana-apoio.mp4" type="video/mp4"></video></div><div class="half" role="img" aria-label="Alana com a mãe" style="background-image:url(assets/alana-mae.jpg)"></div></div>
         <span class="n">03 · O apoio</span>
         <h3>Quem acreditou <span class="script">desde o começo.</span></h3>
         <p>Antes de existir a Fit, já existia quem acreditasse nela. Os pais da Alana <b>sempre apostaram no sonho dela</b> e nela como profissional, e foi o pai quem <b>deu o dinheiro para ela começar</b>. Já a mãe, quando ainda havia dúvida sobre qual carreira seguir, repetia:</p>
@@ -1133,13 +1137,13 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
         <cite>Mãe da Alana</cite>
       </article>
       <article class="chap" data-i="3" data-y="2020">
-        <div class="chap-img" style="background-image:url(assets/fachada.jpg)"></div>
+        <div class="chap-img" style="background-image:url(assets/fachada-completa.jpg);background-position:center 37%"></div>
         <span class="n">04 · A coragem</span>
         <h3>Quando todos recuavam, <span class="script">ela foi.</span></h3>
         <p>Em 2020, em plena pandemia, com <b>R$ 35 mil que recebeu do pai</b>, ela abriu a Fit Girls numa portinha: <b>três aparelhos, alguns colchonetes e 30 alunas</b>. E não parou por aí: ao longo do primeiro ano, <b>os pais ajudaram a comprar mais aparelhos</b>, acreditando junto com ela.</p>
       </article>
       <article class="chap" data-i="4" data-y="650">
-        <div class="chap-img" style="background-image:url(assets/interior.jpg)"></div>
+        <div class="chap-img" style="background-image:url(assets/recepcao.jpg);background-position:center 58%"></div>
         <span class="n">05 · O crescimento</span>
         <h3>De 30 para <span class="script">650 mulheres.</span></h3>
         <p>Em três meses, eram 100 alunas. Em um ano, 200. Hoje, são <b>650 mulheres</b> e uma equipe com histórias parecidas com a dela, unidas pelo mesmo propósito: <b>transformar vidas.</b></p>

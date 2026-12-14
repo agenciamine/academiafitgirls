@@ -23,6 +23,14 @@
       "nome": "Aula de Dança",
       "legenda": "Por dentro da Fit Girls",
       "duracao": "1:09"
+    },
+    {
+      "arquivo": "assets/videos/fit-girls-run.mp4",
+      "capa": "assets/videos/fit-girls-run-capa.jpg",
+      "frase": "Cada passo fortalece o coração, a mente e a certeza de que, juntas, a gente vai mais longe.",
+      "nome": "Fit Girls Run",
+      "legenda": "Mulheres em movimento pela saúde",
+      "duracao": "1:29"
     }
   ]
 }

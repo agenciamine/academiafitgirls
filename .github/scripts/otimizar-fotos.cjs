@@ -35,9 +35,10 @@ async function fotos() {
 }
 
 function probe(f) {
-  const j = JSON.parse(run('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_type,codec_name,width,height:format=duration', '-of', 'json', f]));
+  const j = JSON.parse(run('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_type,codec_name,width,height,sample_aspect_ratio:format=duration', '-of', 'json', f]));
   const v = (j.streams || []).find(s => s.codec_type === 'video') || {};
-  return { codec: v.codec_name, w: v.width || 0, h: v.height || 0, dur: Number(j.format && j.format.duration) || 0 };
+  const sar = !v.sample_aspect_ratio || v.sample_aspect_ratio === '0:1' ? '1:1' : v.sample_aspect_ratio;
+  return { codec: v.codec_name, w: v.width || 0, h: v.height || 0, sar, dur: Number(j.format && j.format.duration) || 0 };
 }
 
 // troca um caminho antigo pelo novo em todos os data/*.json
@@ -52,11 +53,11 @@ function videos() {
   for (const f of changed.filter(f => /\.(mp4|mov|m4v|webm|3gp)$/i.test(f))) {
     const size = fs.statSync(f).size, info = probe(f);
     const mp4 = f.replace(/\.[^.]+$/, '.mp4');
-    const precisa = !/\.mp4$/i.test(f) || info.codec !== 'h264' || Math.min(info.w, info.h) > 720 || size > VIDEO_OK_MB * 1048576;
+    const precisa = info.sar !== '1:1' || !/\.mp4$/i.test(f) || info.codec !== 'h264' || Math.min(info.w, info.h) > 720 || size > VIDEO_OK_MB * 1048576;
     if (!precisa) { console.log('vídeo ok:', f, mb(size)); continue; }
     const tmp = path.join(process.env.RUNNER_TEMP || '/tmp', 'video-' + Date.now() + '.mp4');
     run('ffmpeg', ['-y', '-v', 'error', '-i', f,
-      '-vf', "scale=w='if(gt(iw,ih),-2,min(720,iw))':h='if(gt(iw,ih),min(720,ih),-2)'",
+      '-vf', "scale='trunc(iw*sar/2)*2':ih,setsar=1,scale=w='if(gt(iw,ih),-2,min(720,iw))':h='if(gt(iw,ih),min(720,ih),-2)'",
       '-c:v', 'libx264', '-preset', 'slow', '-crf', '26', '-maxrate', '1800k', '-bufsize', '3600k', '-pix_fmt', 'yuv420p',
       '-c:a', 'aac', '-b:a', '96k', '-ac', '2', '-movflags', '+faststart', tmp]);
     const novo = fs.statSync(tmp).size;
@@ -84,7 +85,7 @@ async function depoimentos() {
       const capa = t.arquivo.replace(/\.[^.]+$/, '') + '-capa.jpg';
       const tmp = path.join(process.env.RUNNER_TEMP || '/tmp', 'quadro-' + Date.now() + '.jpg');
       const em = info.dur ? Math.min(1.5, info.dur / 3) : 0;
-      run('ffmpeg', ['-y', '-v', 'error', '-ss', String(em), '-i', t.arquivo, '-frames:v', '1', '-q:v', '2', tmp]);
+      run('ffmpeg', ['-y', '-v', 'error', '-ss', String(em), '-i', t.arquivo, '-vf', "scale='trunc(iw*sar/2)*2':ih,setsar=1", '-frames:v', '1', '-q:v', '2', tmp]);
       await sharp(tmp).resize({ width: 720, height: 1280, fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 80, mozjpeg: true }).toFile(capa);
       fs.rmSync(tmp);
       t.capa = capa; mudou = true;
