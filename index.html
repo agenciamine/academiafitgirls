@@ -437,6 +437,9 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .legal{margin-top:22px;padding:20px 24px;border-radius:var(--r-md);border:1px dashed rgba(31,20,39,.2);font-size:12.5px;line-height:1.65;color:var(--ink-2)}
 .inv-cta{display:flex;justify-content:center;margin-top:36px}
+.sim{margin-top:0}
+.sim-table dl div.pb{border-bottom:0;margin-top:10px;padding:16px 18px;border-radius:14px;background:var(--ink);color:#fff}
+.sim-table dl div.pb dd{color:var(--pink);font-size:22px}
 
 /* formulário (anexo 2) */
 .apply{background:linear-gradient(180deg,var(--cream) 0%,#FFD3E4 55%,#FF9FC3 100%);color:var(--ink);position:relative;overflow:hidden}
@@ -1275,14 +1278,9 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
   <span class="blur-orb" style="width:500px;height:500px;background:#FFC2DA;right:-150px;top:-100px"></span>
   <div class="wrap" style="position:relative;z-index:2">
     <div class="sec-head">
-      <span class="kicker">Investimento</span>
-      <h2 class="h2">Números claros, <span class="script">desde o primeiro contato.</span></h2>
-    </div>
-    <div class="inv-cards">
-      <div class="inv glass rv"><div class="v">R$ 300<small>mil</small></div><p>investimento inicial, com taxa de franquia, equipamentos e implantação</p></div>
-      <div class="inv glass rv"><div class="v">+ 30<small>mil</small></div><p>capital de giro recomendado</p></div>
-      <div class="inv glass rv"><div class="v">5<small class="pct">%</small></div><p>royalties sobre o faturamento</p></div>
-      <div class="inv glass hot rv"><div class="v">24<small>meses</small></div><p>payback estimado*</p></div>
+      <span class="kicker">O negócio</span>
+      <h2 class="h2">Resultados de quem <span class="script">já faz acontecer.</span></h2>
+      <p class="lead">Veja como a unidade-modelo cresce mês a mês. <b>Investimento, taxas e condições</b> a gente apresenta numa conversa individual, junto com a apresentação completa da franquia.</p>
     </div>
     <div class="sim">
       <div class="sim-table glass rv">
@@ -1292,6 +1290,7 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
           <div><dt>Faturamento médio mensal</dt><dd>R$ 38 mil</dd></div>
           <div><dt>Margem operacional de referência</dt><dd>50%</dd></div>
           <div><dt>Ticket médio de referência</dt><dd>R$ 127,90</dd></div>
+          <div class="pb"><dt>Payback estimado</dt><dd>24 meses</dd></div>
         </dl>
       </div>
       <div class="chart-box glass rv">
@@ -1329,12 +1328,12 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
       </div>
 
       <div class="step" data-s="2">
-        <span class="f-label">Você já é empresária?</span>
+        <span class="f-label">Você já tem um negócio próprio?</span>
         <div class="opts"><label><input type="radio" name="emp"><span>Sim</span></label><label><input type="radio" name="emp"><span>Ainda não</span></label></div>
         <span class="f-label">Sua relação com o universo fitness</span>
         <div class="opts"><label><input type="radio" name="fit"><span>Treino há anos</span></label><label><input type="radio" name="fit"><span>Treino às vezes</span></label><label><input type="radio" name="fit"><span>Sou da área</span></label><label><input type="radio" name="fit"><span>Estou começando</span></label></div>
         <span class="f-label">Pretende estar à frente da operação?</span>
-        <div class="opts"><label><input type="radio" name="op"><span>Sim, no dia a dia</span></label><label><input type="radio" name="op"><span>Terei uma gestora</span></label><label><input type="radio" name="op"><span>Ainda não sei</span></label></div>
+        <div class="opts"><label><input type="radio" name="op"><span>Sim, no dia a dia</span></label><label><input type="radio" name="op"><span>Terei alguém na gestão</span></label><label><input type="radio" name="op"><span>Ainda não sei</span></label></div>
       </div>
 
       <div class="step" data-s="3">
@@ -1605,7 +1604,10 @@ window.__fitBoot=function(){
       if(d.mes) document.getElementById('railMes').textContent=d.mes;
       const wa=String((window.__fit&&window.__fit.waAcad)||d.whatsapp||'').replace(/\D/g,'');
       const FM=window.__fitMedia||{};
-      d.itens.forEach((it,k)=>{
+      /* destaque com data de saída (campo 'Manter no ar até'): some no dia seguinte */
+      const hj=new Date(),hoje=hj.getFullYear()+'-'+String(hj.getMonth()+1).padStart(2,'0')+'-'+String(hj.getDate()).padStart(2,'0');
+      const ativos=d.itens.filter(it=>{const m=/^(\d{4}-\d{2}-\d{2})/.exec(String(it&&it.ate||''));return !m||m[1]>=hoje});
+      ativos.forEach((it,k)=>{
         const FOCO={topo:'center top',centro:'center center',base:'center bottom'};
         if(FOCO[it.foco]) it.posicao=FOCO[it.foco];
         if(FOCO[it.foco_mobile]){it.posicao_mobile=FOCO[it.foco_mobile];it.zoom_mobile=0}
@@ -1773,9 +1775,9 @@ window.__fitBoot=function(){
   }
   fm.addEventListener('input',e=>{const f=e.target.closest('.field');if(f)f.classList.remove('bad')});
   function waUrl(){
-    const msg=['Olá, quero me tornar franqueada Fit Girls! Segue a minha candidatura pelo site:','',
+    const msg=['Olá! Quero ter uma franquia Fit Girls. Segue a minha candidatura pelo site:','',
       '*Nome:* '+val('nome'),'*WhatsApp:* '+val('whats'),'*E-mail:* '+val('email'),'*Cidade de interesse:* '+val('cidade'),'',
-      '*Já é empresária?* '+pick('emp'),'*Relação com o fitness:* '+pick('fit'),'*À frente da operação?* '+pick('op'),
+      '*Já tem negócio próprio?* '+pick('emp'),'*Relação com o fitness:* '+pick('fit'),'*À frente da operação?* '+pick('op'),
       '*Capital disponível:* '+pick('cap'),'*Quando pretende investir:* '+pick('when')].join('\n');
     return 'https://wa.me/'+WA_EXP+'?text='+encodeURIComponent(msg);
   }
@@ -1803,7 +1805,6 @@ window.__fitBoot=function(){
     let s='';
     // grid + zero line
     [0].forEach(v=>{s+=`<line x1="${P.l}" x2="${W-P.r}" y1="${yC(v)}" y2="${yC(v)}" stroke="#1F1427" stroke-opacity=".25" stroke-dasharray="4 5"/><text x="${P.l-8}" y="${yC(v)+4}" text-anchor="end" font-size="10" fill="#8E8296" font-family="Manrope">R$ 0</text>`});
-    s+=`<text x="${P.l-8}" y="${yC(-300000)+4}" text-anchor="end" font-size="10" fill="#8E8296" font-family="Manrope">−300 mil</text>`;
     // bars alunas
     const bw=(W-P.l-P.r)/N*.62;
     data.forEach(d=>{const h=H-P.b-yA(d.a);s+=`<rect class="bar" x="${x(d.m)-bw/2}" y="${yA(d.a)}" width="${bw}" height="${h}" rx="3" fill="#FF9FC3" opacity=".75" style="transform-origin:${x(d.m)}px ${H-P.b}px"/>`});

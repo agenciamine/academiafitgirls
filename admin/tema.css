@@ -187,3 +187,6 @@ h1,h2,[class*="cardTopHeading"],[class*="-CollectionTopHeading"]{font-family:var
 }
 [class*="-ListItem"] [class*="-TopBar-"]{padding:8px 14px 0!important;min-height:0!important;height:auto!important}
 [class*="-ListItem"] [class*="-NestedObjectLabel"]{padding:2px 22px 16px!important}
+
+/* campo "Manter no ar até": esconde o aviso UTC (só a data importa) */
+[class*="DateTimeControl"]{display:none!important}
