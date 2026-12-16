@@ -158,12 +158,12 @@ collections:
 
       # ---------------------------------------------------------------- DEPOIMENTOS
       - name: depoimentos
-        label: '5 · Depoimentos em vídeo'
+        label: '5 · Quem vive a Fit'
         file: data/depoimentos.json
         fields:
           - name: depoimentos
-            label: Depoimentos
-            label_singular: depoimento
+            label: Vídeos
+            label_singular: vídeo
             widget: list
             summary: '{{fields.nome}}'
             fields:
