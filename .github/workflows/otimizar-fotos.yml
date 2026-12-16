@@ -1,12 +1,13 @@
 # Otimiza automaticamente o que é enviado pelo painel (/admin):
-# reduz fotos, comprime vídeos e cria capa/duração dos depoimentos.
+# reduz fotos, comprime vídeos (os de fundo ficam curtos e sem som), cria capas
+# e apaga vídeos que foram trocados ou removidos.
 # Só roda em commits do painel (mensagem começando com "Painel:").
 name: Otimizar fotos e vídeos do painel
 
 on:
   push:
     branches: [main]
-    paths: ['assets/**', 'data/depoimentos.json']
+    paths: ['assets/**', 'data/**']
 
 permissions:
   contents: write

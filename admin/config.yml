@@ -57,6 +57,7 @@ collections:
                 required: false
                 pattern: [*yt, 'Cole um link do YouTube (pode ser vídeo não listado).']
                 hint: 'Se preencher, o vídeo toca sem som no lugar da foto. Suba no YouTube como "Não listado" e cole o link aqui.'
+              - { name: video_arquivo, label: 'Ou envie o vídeo (até 50 MB)', widget: file, required: false, choose_url: false, media_folder: /assets/videos, public_folder: assets/videos, media_library: { config: { max_file_size: 50000000 } }, hint: 'Toca sem som, em repetição, no lugar da foto. Uns 3 minutos depois de publicar, o site corta em até 20 segundos, tira o som e deixa o vídeo leve. A foto aparece enquanto o vídeo carrega. Se enviar o vídeo, o link do YouTube é ignorado.' }
               - { name: formato, widget: hidden, default: cheia }
               - name: foco
                 label: 'Foco da foto no computador'
@@ -90,13 +91,17 @@ collections:
             widget: string
             required: false
             pattern: [*yt, 'Cole um link do YouTube (pode ser vídeo não listado).']
-            hint: 'Toca sem som, em repetição, atrás do título. Em branco = vídeo institucional atual. O vídeo de fundo precisa ser do YouTube: o Instagram não permite vídeo de fundo.'
+            hint: 'Toca sem som, em repetição, atrás do título. Em branco = vídeo institucional atual. O Instagram não permite vídeo de fundo: use YouTube ou envie o arquivo no campo abaixo.'
+          - { name: video_fundo_arquivo, label: 'Ou envie o vídeo de fundo (até 50 MB)', widget: file, required: false, choose_url: false, media_folder: /assets/videos, public_folder: assets/videos, media_library: { config: { max_file_size: 50000000 } }, hint: 'Uns 3 minutos depois de publicar, o site corta em até 20 segundos, tira o som e deixa o vídeo leve, porque ele carrega para todo mundo que abre o site. Se enviar o vídeo, o link do YouTube é ignorado.' }
+          - { name: video_fundo_capa, widget: hidden }
           - name: video_completo
             label: 'Vídeo do botão "Assistir ao vídeo" · YouTube ou Instagram'
             widget: string
             required: false
             pattern: ['^https?://((www\.|m\.)?(youtube\.com/(watch\?v=|shorts/|embed/|live/)|youtu\.be/)[\w-]{6,}|(www\.)?instagram\.com/(p|reel|reels|tv)/[\w-]+)', 'Cole um link do YouTube ou do Instagram.']
             hint: 'Abre com som quando a visitante clica. Em branco = vídeo institucional atual.'
+          - { name: video_completo_arquivo, label: 'Ou envie o vídeo do botão (até 50 MB)', widget: file, required: false, choose_url: false, media_folder: /assets/videos, public_folder: assets/videos, media_library: { config: { max_file_size: 50000000 } }, hint: 'Abre com som quando a pessoa clica em "Assistir ao vídeo". Uns 3 minutos depois de publicar, o site comprime o vídeo sozinho. Se enviar o vídeo, o link é ignorado.' }
+          - { name: video_completo_capa, widget: hidden }
           - { name: selo, label: 'Frase acima do título', widget: string }
           - { name: texto, label: 'Texto abaixo do título', widget: text, hint: 'Para deixar uma palavra em negrito, escreva entre dois asteriscos: **assim**.' }
 
