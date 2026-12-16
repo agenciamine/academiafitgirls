@@ -1607,6 +1607,8 @@ window.__fitBoot=function(){
       /* destaque com data de saída (campo 'Manter no ar até'): some no dia seguinte */
       const hj=new Date(),hoje=hj.getFullYear()+'-'+String(hj.getMonth()+1).padStart(2,'0')+'-'+String(hj.getDate()).padStart(2,'0');
       const ativos=d.itens.filter(it=>{const m=/^(\d{4}-\d{2}-\d{2})/.exec(String(it&&it.ate||''));return !m||m[1]>=hoje});
+      /* tempo de cada destaque: uns 30 s divididos entre os que estão no ar (entre 6 e 10 s cada) */
+      const dur=Math.min(10,Math.max(6,30/Math.max(1,ativos.length))).toFixed(1);
       ativos.forEach((it,k)=>{
         const FOCO={topo:'center top',centro:'center center',base:'center bottom'};
         if(FOCO[it.foco]) it.posicao=FOCO[it.foco];
@@ -1625,7 +1627,7 @@ window.__fitBoot=function(){
           <p class="ani">${esc(it.texto)}</p>
           <a class="btn btn-pink ani" href="${esc(href)}"${ext?' target="_blank" rel="noopener"':''}>${esc(it.botao||'Saiba mais')}${arrow}</a>
         </div>${ret?`<div class="camp-frame ani" style="background-image:url('${esc(img)}');background-position:${pos}"></div>`:''}</div>`);
-        track.insertAdjacentHTML('beforeend',`<button type="button" class="tab" data-i="${i}" style="--d:${+it.duracao||6.5}s"><span class="tb-img" style="background-image:url('${esc(img)}');background-position:${pos}"></span><span class="tb-tx"><small>${esc(it.tag)}</small><b>${esc(it.aba||it.titulo)}</b></span><span class="tb-bar"><i></i></span></button>`);
+        track.insertAdjacentHTML('beforeend',`<button type="button" class="tab" data-i="${i}" style="--d:${dur}s"><span class="tb-img" style="background-image:url('${esc(img)}');background-position:${pos}"></span><span class="tb-tx"><small>${esc(it.tag)}</small><b>${esc(it.aba||it.titulo)}</b></span><span class="tb-bar"><i></i></span></button>`);
       });
     }).catch(()=>{});
   })();

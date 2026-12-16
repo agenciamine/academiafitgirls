@@ -57,11 +57,7 @@ collections:
                 required: false
                 pattern: [*yt, 'Cole um link do YouTube (pode ser vídeo não listado).']
                 hint: 'Se preencher, o vídeo toca sem som no lugar da foto. Suba no YouTube como "Não listado" e cole o link aqui.'
-              - name: formato
-                label: Formato
-                widget: select
-                default: cheia
-                options: [{ label: 'Tela cheia', value: cheia }, { label: 'Retrato (foto vertical ao lado do texto)', value: retrato }]
+              - { name: formato, widget: hidden, default: cheia }
               - name: foco
                 label: 'Foco da foto no computador'
                 widget: select
@@ -77,7 +73,7 @@ collections:
               - { name: whatsapp, label: 'Mensagem do WhatsApp', widget: string, required: false, hint: 'O botão abre o WhatsApp da academia com esta mensagem.' }
               - { name: link, label: 'Ou um link (no lugar do WhatsApp)', widget: string, required: false }
               - { name: ate, label: 'Manter no ar até', widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD/MM/YYYY', time_format: false, picker_utc: true, required: false, hint: 'No dia seguinte a esta data o destaque sai do site sozinho. Deixe vazio para ficar no ar até você remover.' }
-              - { name: duracao, label: 'Tempo na tela (segundos)', widget: number, value_type: float, min: 3, max: 20, required: false, default: 6.5 }
+              - { name: duracao, widget: hidden }
               - { name: posicao, widget: hidden }
               - { name: posicao_mobile, widget: hidden }
               - { name: zoom_mobile, widget: hidden }
