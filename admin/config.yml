@@ -36,7 +36,7 @@ collections:
         fields:
           - { name: _sobre, widget: hidden }
           - { name: whatsapp, widget: hidden }
-          - { name: mes, label: 'Selo do mês', widget: string, hint: 'Aparece ao lado de "Acontecendo na Fit". Ex.: Dezembro' }
+          - { name: mes, widget: hidden }
           - name: itens
             label: Destaques
             label_singular: destaque

@@ -1598,9 +1598,10 @@ window.__fitBoot=function(){
     rail.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')heroEl.classList.add('paused')});
     rail.addEventListener('pointerleave',()=>heroEl.classList.remove('paused'));
     new IntersectionObserver(es=>heroEl.classList.toggle('paused',!es[0].isIntersecting),{threshold:.25}).observe(heroEl);
+    /* selo do mês ao lado de 'Acontecendo na Fit': segue o calendário sozinho */
+    document.getElementById('railMes').textContent=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'][new Date().getMonth()];
     fetch('data/destaques.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
       if(!d||!Array.isArray(d.itens))return;
-      if(d.mes) document.getElementById('railMes').textContent=d.mes;
       const wa=String((window.__fit&&window.__fit.waAcad)||d.whatsapp||'').replace(/\D/g,'');
       const FM=window.__fitMedia||{};
       /* destaque com data de saída (campo 'Manter no ar até'): some no dia seguinte */
